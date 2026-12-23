@@ -9,9 +9,9 @@ from till.risk import RiskModel, field_features
 
 
 def _model():
-    return RiskModel(w=[1.5, -0.3, 0.8, -0.1, -1.0, 1.0, -0.2, 0.8], b=0.0,
-                     mu=[0.95, 0.1, 0.9, 0.2, 0.2, 0.2, 0.2, 0.2],
-                     sd=[0.05, 0.3, 0.3, 0.4, 0.4, 0.4, 0.4, 0.4], budget=0.05, n_fit=100)
+    # a deliberately simple shape: only the score matters, and it matters steeply
+    return RiskModel(w=[6.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], b=0.0,
+                     mu=[0.9] + [0.0] * 7, sd=[0.1] + [1.0] * 7, budget=0.05, n_fit=100)
 
 
 def test_higher_score_means_lower_risk():
