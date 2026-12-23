@@ -1,0 +1,26 @@
+syn-013 31.2s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=7/7 arith=True
+syn-014 27.63s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+syn-015 26.52s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=4/4 arith=True
+syn-016 28.52s fields={'vendor': False, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+syn-017 26.12s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=3/3 arith=True
+syn-018 22.14s fields={'vendor': True, 'date': False, 'currency': True, 'total': True, 'tax': True} items=1/1 arith=True
+syn-019 24.81s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=3/3 arith=True
+syn-020 22.36s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=1/1 arith=True
+syn-021 24.37s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=3/3 arith=True
+syn-022 31.49s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=8/8 arith=True
+syn-023 29.82s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=7/7 arith=True
+syn-024 26.69s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+syn-025 26.39s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=4/4 arith=True
+syn-026 27.0s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+syn-027 24.96s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=3/3 arith=True
+syn-028 24.95s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=4/4 arith=True
+syn-029 23.94s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=2/2 arith=True
+syn-030 27.22s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=4/5 arith=True
+syn-031 24.08s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=2/2 arith=True
+syn-032 32.11s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=8/8 arith=True
+syn-033 24.06s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=2/2 arith=True
+syn-034 28.58s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+syn-035 28.05s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+syn-036 28.5s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+syn-dup-syn-001 28.11s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+done 25 in 746.9s -> /workspace/till/eval/runs/synthetic.jsonl

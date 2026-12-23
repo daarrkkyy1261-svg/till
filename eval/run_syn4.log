@@ -1,3 +1,12 @@
 syn-001 27.65s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
 syn-002 23.16s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=2/2 arith=True
 syn-003 25.13s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=3/3 arith=True
+syn-004 24.73s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=3/3 arith=True
+syn-005 25.29s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=3/3 arith=True
+syn-006 22.73s fields={'vendor': False, 'date': True, 'currency': True, 'total': True, 'tax': True} items=1/1 arith=True
+syn-007 24.91s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=3/3 arith=True
+syn-008 25.32s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=4/4 arith=True
+syn-009 24.92s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=3/3 arith=True
+syn-010 27.95s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+syn-011 31.75s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=8/8 arith=True
+syn-012 27.08s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=4/4 arith=True

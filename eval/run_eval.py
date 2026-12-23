@@ -165,7 +165,11 @@ def main() -> None:
     started = time.time()
     server = ModelServer().start()
     with open(out, "a") as fh:
-        for task in todo:
+        for n, task in enumerate(todo):
+            # the server's resident memory creeps up over long batches; a reload costs ~2 s
+            if n and n % 6 == 0:
+                server.stop()
+                server = ModelServer().start()
             t0 = time.time()
             try:
                 ex = extract(server, task["image"])

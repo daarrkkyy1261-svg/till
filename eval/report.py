@@ -215,6 +215,7 @@ def main() -> None:
 
     synthetic = load("synthetic")
     sroie = load("sroie")
+    hard = load("hard")
     if not synthetic and not sroie:
         print("no runs yet")
         return
@@ -224,7 +225,8 @@ def main() -> None:
     out.append("Every number here comes from `python3 eval/run_eval.py` against the pinned model, "
                "prompt and seed described in README.md. Raw per-receipt records are in `eval/runs/`.\n")
 
-    for name, records in (("Synthetic receipts (exact ground truth, seeded)", synthetic),
+    for name, records in (("Synthetic receipts, ordinary tier (exact ground truth, seeded)", synthetic),
+                          ("Synthetic receipts, hard tier (sideways, folded, occluded, faded, torn)", hard),
                           ("Real scanned receipts (SROIE sample, key fields only)", sroie)):
         if not records:
             continue
@@ -259,16 +261,19 @@ def main() -> None:
         out.extend(degradation_table(records))
         out.append("")
 
-    if synthetic:
-        manifest_path = ROOT / "data" / "synthetic" / "manifest.json"
-        if manifest_path.exists():
-            manifest = json.loads(manifest_path.read_text())
-            rec = reconciliation(synthetic, manifest)
-            out.append("\n## Reconciliation against the statement\n")
-            out.append(f"Receipt-to-statement pairs: {rec['correct']}/{rec['truth_pairs']} recovered "
-                       f"(precision {pct(rec['precision'])}, recall {pct(rec['recall'])}).\n")
-            out.append(f"Ledger summary: {json.dumps(rec['summary'])}\n")
-            out.append(f"Duplicate receipts flagged: {rec['duplicates_flagged']}\n")
+    for tier, records in (("synthetic", synthetic), ("hard", hard)):
+        if not records:
+            continue
+        manifest_path = ROOT / "data" / tier / "manifest.json"
+        if not manifest_path.exists():
+            continue
+        manifest = json.loads(manifest_path.read_text())
+        rec = reconciliation(records, manifest)
+        out.append(f"\n## Reconciliation against the statement — {tier}\n")
+        out.append(f"Receipt-to-statement pairs: {rec['correct']}/{rec['truth_pairs']} recovered "
+                   f"(precision {pct(rec['precision'])}, recall {pct(rec['recall'])}).\n")
+        out.append(f"Ledger summary: {json.dumps(rec['summary'])}\n")
+        out.append(f"Duplicate receipts flagged: {rec['duplicates_flagged']}\n")
 
     text = "\n".join(out)
     Path(args.out).write_text(text)
