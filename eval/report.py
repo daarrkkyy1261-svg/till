@@ -22,7 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from till.calibrate import Isotonic, choose_policy, measure, split_indices  # noqa: E402
+from till.calibrate import Isotonic, Policy, choose_policy, measure, split_indices  # noqa: E402
 from eval.run_eval import field_correct  # noqa: E402
 from till.match import ReceiptRecord, StatementLine, reconcile  # noqa: E402
 
@@ -107,7 +107,7 @@ def policy_table(scores: list[float], correct: list[int]) -> tuple[list[str], di
     lines = ["| error budget | raw score policy: coverage | raw: errors in accepted | calibrated: coverage | calibrated: errors in accepted |",
              "|---|---|---|---|---|"]
     out = {}
-    for target in (0.01, 0.02, 0.05):
+    for target in (0.01, 0.02, 0.05, 0.10, 0.20):
         p_raw = choose_policy(cal_s, cal_c, target_risk=target)
         r_raw = measure(p_raw, test_s, test_c)
         p_cal = choose_policy(cal_iso, cal_c, target_risk=target)
@@ -251,6 +251,20 @@ def main() -> None:
             out.append("\n### Auto-accept coverage at a chosen error budget\n")
             out.extend(table)
             out.append("")
+            # a plain threshold is easier to read than a fitted policy: what happens if you simply
+            # trust everything the model is at least 99% sure about?
+            cal_idx, test_idx = split_indices(len(scores))
+            iso = Isotonic().fit([scores[i] for i in cal_idx], [correct[i] for i in cal_idx])
+            test_s = [scores[i] for i in test_idx]
+            test_c = [correct[i] for i in test_idx]
+            fixed = []
+            for cut in (0.90, 0.95, 0.99):
+                rep = measure(Policy(threshold=iso.predict(cut), target_risk=0.0, alpha=0.1,
+                                     cal_coverage=0.0, cal_upper_bound=1.0, n_cal=0), test_s, test_c)
+                fixed.append(f"| {cut:.2f} | {pct(rep.coverage)} | {rep.accepted_errors}/{rep.accepted} |")
+            out.append("\nIf you simply auto-accept everything the model is at least this sure about:\n")
+            out.extend(["| raw score cut | coverage | errors in accepted |", "|---|---|---|"] + fixed)
+            out.append("")
             thr = policies["0.01"]["policy_calibrated"]["threshold"]
             iso_thr = Isotonic().fit([scores[i] for i in split_indices(len(scores))[0]],
                                      [correct[i] for i in split_indices(len(scores))[0]]).predict(thr)
@@ -260,6 +274,27 @@ def main() -> None:
         out.append("\n### Difficult cases\n")
         out.extend(degradation_table(records))
         out.append("")
+
+    # what the vision model contributes, stated as a share of the ledger it alone can supply
+    if synthetic:
+        receipts = len(synthetic)
+        items = sum(r["items"]["truth_items"] for r in synthetic)
+        statement_fields = 2 * receipts            # posting date and amount
+        model_only = 3 * receipts + items          # vendor, currency, tax, and every line item
+        total = statement_fields + model_only
+        out.append("\n## What VisionPsy2 contributes\n")
+        out.append(f"A statement alone supplies {statement_fields} of the {total} fields in this ledger "
+                   f"({pct(statement_fields / total)}): a posting date and an amount per line, with an "
+                   f"abbreviated merchant string that does not name the shop. "
+                   f"The other {model_only} ({pct(model_only / total)}) exist only because the model read the "
+                   f"paper: vendor, currency, tax and {items} line items.\n")
+        kinds: dict[str, int] = {}
+        for r in synthetic:
+            for issue in r["issues"]:
+                kinds[issue["kind"]] = kinds.get(issue["kind"], 0) + 1
+        if kinds:
+            out.append("Deterministic checks that fired on the ordinary tier: " +
+                       ", ".join(f"{k} x{v}" for k, v in sorted(kinds.items())) + ".\n")
 
     for tier, records in (("synthetic", synthetic), ("hard", hard)):
         if not records:

@@ -1,0 +1,16 @@
+syn-001 26.25s fields={'vendor': True, 'date': False, 'currency': True, 'total': True, 'tax': True} items=2/4 arith=True
+syn-002 22.63s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=1/1 arith=True
+syn-003 29.34s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=6/7 arith=True
+syn-004 21.72s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=1/1 arith=True
+syn-005 27.88s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+syn-006 29.09s fields={'vendor': True, 'date': False, 'currency': False, 'total': False, 'tax': True} items=3/5 arith=False
+syn-007 25.46s fields={'vendor': True, 'date': True, 'currency': True, 'total': False, 'tax': True} items=2/2 arith=False
+syn-008 24.94s fields={'vendor': False, 'date': False, 'currency': True, 'total': True, 'tax': True} items=3/4 arith=True
+syn-009 24.71s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=3/3 arith=True
+syn-010 25.72s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=3/4 arith=False
+syn-011 25.41s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=3/3 arith=True
+syn-012 24.47s fields={'vendor': True, 'date': False, 'currency': True, 'total': True, 'tax': True} items=2/2 arith=True
+syn-013 31.61s fields={'vendor': False, 'date': False, 'currency': True, 'total': False, 'tax': True} items=6/7 arith=True
+syn-014 25.05s fields={'vendor': True, 'date': True, 'currency': True, 'total': False, 'tax': True} items=2/2 arith=False
+syn-dup-syn-001 27.65s fields={'vendor': True, 'date': False, 'currency': True, 'total': True, 'tax': True} items=2/4 arith=True
+done 15 in 400.1s -> eval/runs/hard.jsonl

@@ -1,0 +1,2 @@
+X00016469670 23.73s fields={'vendor': True, 'date': True, 'total': True} items=0/0 arith=True
+X00016469671 23.62s fields={'vendor': True, 'date': False, 'total': True} items=0/0 arith=True
