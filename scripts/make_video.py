@@ -118,7 +118,7 @@ def main() -> None:
         ("fields the model got right", "hard receipts", "dates 60%, totals 73%"),
         ("wrong fields that reached the ledger", "all 92 receipts", "zero"),
         ("fields auto-accepted at a 5% budget", "risk model", "82% at 3% error"),
-    ]), 6.0))
+    ]), 9.0))
     seq.append((title_card("github.com/daarrkkyy1261-svg/till", "One command to run. One to check. No account, no key."), 4.0))
 
     idx = 0
