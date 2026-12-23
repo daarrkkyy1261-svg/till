@@ -38,6 +38,26 @@ SYMBOL_HINTS = {
 
 # where a receipt is from decides DD/MM vs MM/DD when both readings are possible
 DAY_FIRST_CURRENCIES = {"INR", "EUR", "GBP", "MYR", "IDR", "THB", "AUD", "NZD", "ZAR", "SGD"}
+MONTH_FIRST_CURRENCIES = {"USD", "CAD", "PHP"}
+
+# Words on the paper itself that settle the question without guessing.
+COUNTRY_DAY_FIRST = {
+    "MALAYSIA": True, "SDN BHD": True, "SELANGOR": True, "JOHOR": True, "KUALA LUMPUR": True,
+    "INDIA": True, "BENGALURU": True, "GSTIN": True, "PVT LTD": True, "KARNATAKA": True,
+    "SINGAPORE": True, "INDONESIA": True, "JAKARTA": True, "THAILAND": True, "BANGKOK": True,
+    "UNITED KINGDOM": True, "LONDON": True, "AUSTRALIA": True, "GERMANY": True,
+    "FRANCE": True, "SPAIN": True, "ITALY": True, "NETHERLANDS": True, "PORTUGAL": True,
+    "UNITED STATES": False, "CALIFORNIA": False, "NEW YORK": False, "FLORIDA": False, "TEXAS": False,
+}
+
+
+def locale_day_first(raw_text: str) -> bool | None:
+    """Read the day/month order off the paper's own words, not off a guess."""
+    text = (raw_text or "").upper()
+    for word, day_first in COUNTRY_DAY_FIRST.items():
+        if word in text:
+            return day_first
+    return None
 
 # currencies whose minor unit is not 1/100
 ZERO_DECIMAL = {"JPY", "KRW", "VND", "IDR", "CLP"}
@@ -112,6 +132,18 @@ def normalize_date(value: Any, today: dt.date | None = None,
         except ValueError:
             return None, [f"impossible date {text!r}"]
         return _sanity(d, today)
+    months = {m: i for i, m in enumerate(
+        ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"], start=1)}
+    named = re.search(r"(\d{1,2})[\s\-./]*([A-Za-z]{3,9})[\s\-./]*(\d{2,4})", text)
+    if named:
+        mon = months.get(named.group(2)[:3].upper())
+        if mon:
+            year = int(named.group(3))
+            year = year + 2000 if year < 100 else year
+            try:
+                return _sanity(dt.date(year, mon, int(named.group(1))), today)
+            except ValueError:
+                return None, [f"impossible date {text!r}"]
     parts = re.findall(r"\d+", text)
     if len(parts) >= 3:
         a, b, c = (int(parts[0]), int(parts[1]), int(parts[2]))
@@ -168,20 +200,23 @@ class Validation:
 
 
 def validate(fields: dict[str, Any], confidence: dict[str, float], raw_text: str = "",
-             today: dt.date | None = None) -> Validation:
+             today: dt.date | None = None, currency_hint: str | None = None) -> Validation:
     issues: list[Issue] = []
     out = dict(fields)
     items = [dict(i) for i in (fields.get("items") or []) if isinstance(i, dict)]
 
     iso, note = normalize_currency(fields.get("currency"), raw_text)
+    if iso is None and currency_hint:
+        iso, note = currency_hint.upper(), f"taken from the statement ({currency_hint.upper()})"
     if iso is None:
         issues.append(Issue("currency", "invalid_currency", note))
     out["currency"] = iso
 
-    day_first = None
-    if iso in DAY_FIRST_CURRENCIES:
+    # day/month order: the paper first, then the money, then the statement's currency
+    day_first = locale_day_first(raw_text)
+    if day_first is None and iso in DAY_FIRST_CURRENCIES:
         day_first = True
-    elif iso == "USD":
+    elif day_first is None and iso in MONTH_FIRST_CURRENCIES:
         day_first = False
     date_iso, date_issues = normalize_date(fields.get("date"), today, day_first)
     out["date"] = date_iso

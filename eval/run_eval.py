@@ -30,7 +30,7 @@ def norm_text(s: str | None) -> str:
     return " ".join((s or "").lower().replace(".", " ").replace(",", " ").split())
 
 
-def field_correct(name: str, predicted, truth) -> bool | None:
+def field_correct(name: str, predicted, truth, day_first: bool | None = None) -> bool | None:
     if truth is None:
         return None  # not annotated in this dataset (SROIE has no currency or tax) -> not scored
     if name == "total":
@@ -46,8 +46,8 @@ def field_correct(name: str, predicted, truth) -> bool | None:
             return p == t
         return abs(p - t) <= 0.011
     if name == "date":
-        p, _ = normalize_date(predicted)
-        t, _ = normalize_date(truth)
+        p, _ = normalize_date(predicted, day_first=day_first)
+        t, _ = normalize_date(truth, day_first=day_first)
         return p is not None and p == t
     if name == "currency":
         p, _ = normalize_currency(predicted)
@@ -182,7 +182,8 @@ def main() -> None:
             truth = task["truth"]
             fields = {}
             for name in ("vendor", "date", "currency", "total", "tax"):
-                ok = field_correct(name, val.fields.get(name), truth.get(name))
+                ok = field_correct(name, val.fields.get(name), truth.get(name),
+                                   day_first=True if task["kind"] == "sroie" else None)
                 if ok is not None:
                     fields[name] = {"score": ex.confidence.get(name), "correct": bool(ok),
                                     "predicted": val.fields.get(name), "truth": truth.get(name)}
