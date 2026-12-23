@@ -1,0 +1,23 @@
+{
+ "vendor": "GREENLEAF GROCERS",
+ "date": "2026-10-21",
+ "currency": "INR",
+ "total": 1201.2,
+ "tax": 57.2,
+ "items": [
+  {
+   "description": "ALMOND BUTTER 250G",
+   "qty": 1,
+   "unit_price": 495.0,
+   "line_total": 495.0
+  },
+  {
+   "description": "ARABICA COFFEE BEANS 500G",
+   "qty": 1,
+   "unit_price": 649.0,
+   "line_total": 649.0
+  }
+ ],
+ "date_printed": "21/10/2026",
+ "degradation": "clean"
+}

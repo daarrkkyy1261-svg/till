@@ -1,0 +1,29 @@
+{
+ "vendor": "SRI LAKSHMI PROVISIONS",
+ "date": "2026-10-11",
+ "currency": "INR",
+ "total": 2928.97,
+ "tax": 139.47,
+ "items": [
+  {
+   "description": "BASMATI RICE 5KG",
+   "qty": 2,
+   "unit_price": 899.0,
+   "line_total": 1798.0
+  },
+  {
+   "description": "SUNFLOWER OIL 1L",
+   "qty": 3,
+   "unit_price": 152.0,
+   "line_total": 456.0
+  },
+  {
+   "description": "TOOR DAL 1KG",
+   "qty": 3,
+   "unit_price": 178.5,
+   "line_total": 535.5
+  }
+ ],
+ "date_printed": "11/10/2026",
+ "degradation": "clean"
+}

@@ -1,0 +1,336 @@
+{
+ "seed": 42,
+ "receipts": [
+  {
+   "id": "syn-001",
+   "truth": {
+    "vendor": "GREENLEAF GROCERS",
+    "date": "2026-10-21",
+    "currency": "INR",
+    "total": 1201.2,
+    "tax": 57.2,
+    "items": [
+     {
+      "description": "ALMOND BUTTER 250G",
+      "qty": 1,
+      "unit_price": 495.0,
+      "line_total": 495.0
+     },
+     {
+      "description": "ARABICA COFFEE BEANS 500G",
+      "qty": 1,
+      "unit_price": 649.0,
+      "line_total": 649.0
+     }
+    ],
+    "date_printed": "21/10/2026",
+    "degradation": "clean"
+   }
+  },
+  {
+   "id": "syn-002",
+   "truth": {
+    "vendor": "SRI LAKSHMI PROVISIONS",
+    "date": "2026-10-11",
+    "currency": "INR",
+    "total": 2928.97,
+    "tax": 139.47,
+    "items": [
+     {
+      "description": "BASMATI RICE 5KG",
+      "qty": 2,
+      "unit_price": 899.0,
+      "line_total": 1798.0
+     },
+     {
+      "description": "SUNFLOWER OIL 1L",
+      "qty": 3,
+      "unit_price": 152.0,
+      "line_total": 456.0
+     },
+     {
+      "description": "TOOR DAL 1KG",
+      "qty": 3,
+      "unit_price": 178.5,
+      "line_total": 535.5
+     }
+    ],
+    "date_printed": "11/10/2026",
+    "degradation": "clean"
+   }
+  },
+  {
+   "id": "syn-003",
+   "truth": {
+    "vendor": "HARDWARE HOUSE",
+    "date": "2026-11-19",
+    "currency": "INR",
+    "total": 4543.0,
+    "tax": 693.0,
+    "items": [
+     {
+      "description": "HINGE 4IN STAINLESS",
+      "qty": 1,
+      "unit_price": 175.0,
+      "line_total": 175.0
+     },
+     {
+      "description": "PLASTIC PLUGS 50PCS",
+      "qty": 2,
+      "unit_price": 60.0,
+      "line_total": 120.0
+     },
+     {
+      "description": "WOOD SCREWS 4X40 100PCS",
+      "qty": 2,
+      "unit_price": 240.0,
+      "line_total": 480.0
+     },
+     {
+      "description": "DRILL BIT SET 8PC",
+      "qty": 3,
+      "unit_price": 640.0,
+      "line_total": 1920.0
+     },
+     {
+      "description": "MASKING TAPE 24MM",
+      "qty": 1,
+      "unit_price": 90.0,
+      "line_total": 90.0
+     },
+     {
+      "description": "SANDPAPER 120 GRIT",
+      "qty": 3,
+      "unit_price": 45.0,
+      "line_total": 135.0
+     },
+     {
+      "description": "WOOD GLUE 250ML",
+      "qty": 3,
+      "unit_price": 310.0,
+      "line_total": 930.0
+     }
+    ],
+    "date_printed": "19/11/2026",
+    "degradation": "skew"
+   }
+  },
+  {
+   "id": "syn-004",
+   "truth": {
+    "vendor": "BLUE TOKAI CAFE",
+    "date": "2026-11-21",
+    "currency": "INR",
+    "total": 1344.0,
+    "tax": 64.0,
+    "items": [
+     {
+      "description": "CHICKEN SANDWICH",
+      "qty": 2,
+      "unit_price": 320.0,
+      "line_total": 640.0
+     },
+     {
+      "description": "CROISSANT",
+      "qty": 2,
+      "unit_price": 140.0,
+      "line_total": 280.0
+     },
+     {
+      "description": "CAPPUCCINO",
+      "qty": 2,
+      "unit_price": 180.0,
+      "line_total": 360.0
+     }
+    ],
+    "date_printed": "21/11/2026",
+    "degradation": "blur"
+   }
+  },
+  {
+   "id": "syn-005",
+   "truth": {
+    "vendor": "NORTHWIND PHARMACY",
+    "date": "2026-10-01",
+    "currency": "INR",
+    "total": 924.0,
+    "tax": 99.0,
+    "items": [
+     {
+      "description": "SURGICAL MASK 50S",
+      "qty": 1,
+      "unit_price": 275.0,
+      "line_total": 275.0
+     },
+     {
+      "description": "DIGITAL THERMOMETER",
+      "qty": 1,
+      "unit_price": 420.0,
+      "line_total": 420.0
+     },
+     {
+      "description": "ANTISEPTIC CREAM 20G",
+      "qty": 1,
+      "unit_price": 130.0,
+      "line_total": 130.0
+     }
+    ],
+    "date_printed": "01/10/2026",
+    "degradation": "fade"
+   }
+  },
+  {
+   "id": "syn-006",
+   "truth": {
+    "vendor": "AMAZON MARKETPLACE",
+    "date": "2026-12-03",
+    "currency": "INR",
+    "total": 5831.56,
+    "tax": 889.56,
+    "items": [
+     {
+      "description": "HDMI ADAPTER 4K",
+      "qty": 1,
+      "unit_price": 799.0,
+      "line_total": 799.0
+     },
+     {
+      "description": "LAPTOP STAND ALUMINIUM",
+      "qty": 1,
+      "unit_price": 1899.0,
+      "line_total": 1899.0
+     },
+     {
+      "description": "USB-C CABLE 2M",
+      "qty": 3,
+      "unit_price": 399.0,
+      "line_total": 1197.0
+     },
+     {
+      "description": "CABLE TIES 100PCS",
+      "qty": 1,
+      "unit_price": 149.0,
+      "line_total": 149.0
+     },
+     {
+      "description": "MOUSE PAD XL",
+      "qty": 2,
+      "unit_price": 449.0,
+      "line_total": 898.0
+     }
+    ],
+    "date_printed": "03-12-2026",
+    "degradation": "low_contrast"
+   }
+  }
+ ],
+ "statement": [
+  {
+   "date": "2026-10-03",
+   "description": "UPI Northwind",
+   "amount": 924.0,
+   "currency": "INR",
+   "receipt_id": "syn-005"
+  },
+  {
+   "date": "2026-10-09",
+   "description": "TRANSFER TO SAVINGS",
+   "amount": 9851.9,
+   "currency": "INR",
+   "receipt_id": null
+  },
+  {
+   "date": "2026-10-13",
+   "description": "CARD PURCHASE Sri Lakshmi Provisions",
+   "amount": 2928.97,
+   "currency": "INR",
+   "receipt_id": "syn-002"
+  },
+  {
+   "date": "2026-10-22",
+   "description": "CARD PURCHASE Greenleaf Grocers",
+   "amount": 1201.2,
+   "currency": "INR",
+   "receipt_id": "syn-001"
+  },
+  {
+   "date": "2026-10-22",
+   "description": "TRANSFER TO SAVINGS",
+   "amount": 24099.86,
+   "currency": "INR",
+   "receipt_id": null
+  },
+  {
+   "date": "2026-10-25",
+   "description": "ATM WITHDRAWAL",
+   "amount": 8922.0,
+   "currency": "INR",
+   "receipt_id": null
+  },
+  {
+   "date": "2026-11-04",
+   "description": "NETFLIX SUBSCRIPTION",
+   "amount": 15875.71,
+   "currency": "INR",
+   "receipt_id": null
+  },
+  {
+   "date": "2026-11-19",
+   "description": "POS HARDWARE HOUSE",
+   "amount": 4543.0,
+   "currency": "INR",
+   "receipt_id": "syn-003"
+  },
+  {
+   "date": "2026-11-22",
+   "description": "Blue Tokai Cafe BENGALURU",
+   "amount": 1344.0,
+   "currency": "INR",
+   "receipt_id": "syn-004"
+  },
+  {
+   "date": "2026-12-01",
+   "description": "ATM WITHDRAWAL",
+   "amount": 18180.57,
+   "currency": "INR",
+   "receipt_id": null
+  },
+  {
+   "date": "2026-12-03",
+   "description": "CARD PURCHASE Amazon Marketplace",
+   "amount": 5831.56,
+   "currency": "INR",
+   "receipt_id": "syn-006"
+  },
+  {
+   "date": "2026-12-04",
+   "description": "SALARY CREDIT",
+   "amount": 4898.59,
+   "currency": "INR",
+   "receipt_id": null
+  },
+  {
+   "date": "2026-12-08",
+   "description": "TRANSFER TO SAVINGS",
+   "amount": 32965.9,
+   "currency": "INR",
+   "receipt_id": null
+  },
+  {
+   "date": "2026-12-14",
+   "description": "INTEREST CREDIT",
+   "amount": 29624.26,
+   "currency": "INR",
+   "receipt_id": null
+  },
+  {
+   "date": "2026-12-05",
+   "description": "POS CAFE UNKNOWN",
+   "amount": 780.0,
+   "currency": "INR",
+   "receipt_id": null
+  }
+ ],
+ "duplicate_receipt": "syn-dup-syn-001",
+ "receipt_missing_for_line": "2026-12-05 POS CAFE UNKNOWN"
+}

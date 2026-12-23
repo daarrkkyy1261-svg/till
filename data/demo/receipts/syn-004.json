@@ -1,0 +1,29 @@
+{
+ "vendor": "BLUE TOKAI CAFE",
+ "date": "2026-11-21",
+ "currency": "INR",
+ "total": 1344.0,
+ "tax": 64.0,
+ "items": [
+  {
+   "description": "CHICKEN SANDWICH",
+   "qty": 2,
+   "unit_price": 320.0,
+   "line_total": 640.0
+  },
+  {
+   "description": "CROISSANT",
+   "qty": 2,
+   "unit_price": 140.0,
+   "line_total": 280.0
+  },
+  {
+   "description": "CAPPUCCINO",
+   "qty": 2,
+   "unit_price": 180.0,
+   "line_total": 360.0
+  }
+ ],
+ "date_printed": "21/11/2026",
+ "degradation": "blur"
+}

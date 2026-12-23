@@ -1,0 +1,9 @@
+models/
+llama/
+__pycache__/
+*.pyc
+data/synthetic/
+data/sroie/*.jpg
+eval/runs/
+data/corrections.jsonl
+ledger.json

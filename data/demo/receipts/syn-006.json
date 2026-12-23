@@ -1,0 +1,41 @@
+{
+ "vendor": "AMAZON MARKETPLACE",
+ "date": "2026-12-03",
+ "currency": "INR",
+ "total": 5831.56,
+ "tax": 889.56,
+ "items": [
+  {
+   "description": "HDMI ADAPTER 4K",
+   "qty": 1,
+   "unit_price": 799.0,
+   "line_total": 799.0
+  },
+  {
+   "description": "LAPTOP STAND ALUMINIUM",
+   "qty": 1,
+   "unit_price": 1899.0,
+   "line_total": 1899.0
+  },
+  {
+   "description": "USB-C CABLE 2M",
+   "qty": 3,
+   "unit_price": 399.0,
+   "line_total": 1197.0
+  },
+  {
+   "description": "CABLE TIES 100PCS",
+   "qty": 1,
+   "unit_price": 149.0,
+   "line_total": 149.0
+  },
+  {
+   "description": "MOUSE PAD XL",
+   "qty": 2,
+   "unit_price": 449.0,
+   "line_total": 898.0
+  }
+ ],
+ "date_printed": "03-12-2026",
+ "degradation": "low_contrast"
+}

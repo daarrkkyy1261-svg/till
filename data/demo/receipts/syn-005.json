@@ -1,0 +1,29 @@
+{
+ "vendor": "NORTHWIND PHARMACY",
+ "date": "2026-10-01",
+ "currency": "INR",
+ "total": 924.0,
+ "tax": 99.0,
+ "items": [
+  {
+   "description": "SURGICAL MASK 50S",
+   "qty": 1,
+   "unit_price": 275.0,
+   "line_total": 275.0
+  },
+  {
+   "description": "DIGITAL THERMOMETER",
+   "qty": 1,
+   "unit_price": 420.0,
+   "line_total": 420.0
+  },
+  {
+   "description": "ANTISEPTIC CREAM 20G",
+   "qty": 1,
+   "unit_price": 130.0,
+   "line_total": 130.0
+  }
+ ],
+ "date_printed": "01/10/2026",
+ "degradation": "fade"
+}
