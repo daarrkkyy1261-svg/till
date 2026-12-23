@@ -101,6 +101,11 @@ Across all 92 receipts, **zero wrong fields reached the ledger unreviewed**: eve
 arithmetic check, a closed-world rule, or a confidence below the review threshold. Reconciliation on the
 ordinary set recovers 35 of 36 receipt-to-statement pairs, flags the duplicate, and balances.
 
+Line items, measured field by field (`RESULTS-ITEMS.md`): descriptions 96.0%, quantities 99.5%, unit prices
+98.0%, line totals 98.0% across 198 matched lines. On held-out line-item fields the model's own score cannot
+hold a 1, 2 or 5% budget at all (3.5-3.7% error however the threshold is set); the risk model holds 2% at 91.6%
+coverage with 1.1% error.
+
 Raw confidence alone cannot certify a tight error budget on this sample: thresholded on its own it accepts
 nothing at 1% or 2% and only 30% of fields at 5%. Adding the evidence the pipeline already has — the
 validator's verdict, whether the receipt's arithmetic closed, and which field it is — to a small logistic
