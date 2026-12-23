@@ -71,6 +71,23 @@ python3 scripts/fit_policy.py                                       # refit data
 The SROIE sample (`data/sroie/`) is 40 receipts from the ICDAR 2019 SROIE dataset (company, date, total
 annotated), used as a check that the synthetic set is not flattering us.
 
+## Current results (see RESULTS.md for the tables)
+
+| set | receipts | vendor | date | currency | total | tax | line items |
+|---|---|---|---|---|---|---|---|
+| ordinary synthetic | 37 | 94.6% | 97.3% | 100% | 100% | 100% | 150/151 |
+| hard synthetic (sideways, folded, occluded, faded, torn, no total) | 15 | 86.7% | 60% | 93.3% | 73.3% | 100% | 44/54 |
+| real scanned receipts (SROIE) | 40 | 75.0% | 85.0% | n/a | 92.5% | n/a | n/a |
+
+Across all 92 receipts, **zero wrong fields reached the ledger unreviewed**: every one was caught by an
+arithmetic check, a closed-world rule, or a confidence below the review threshold. Reconciliation on the
+ordinary set recovers 35 of 36 receipt-to-statement pairs, flags the duplicate, and balances.
+
+The confidence layer is honest about its limits: on these sample sizes it cannot certify a 1% or 5% error
+budget, so the fitted policy only starts accepting fields at a 20% budget. The deterministic layer is what
+earns the trust; the probability is a ranking signal. RESULTS.md says this in the numbers rather than
+pretending otherwise.
+
 ## Where the model is weak, and what we do about it
 
 Written up with numbers in `RESULTS.md`; the short version:
