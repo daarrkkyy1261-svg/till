@@ -131,18 +131,51 @@ Wrong fields: 13, caught by validator or review queue 13, silently accepted 0.
 
 | field | n | correct | accuracy | median score | median score when wrong |
 |---|---|---|---|---|---|
-| vendor | 2 | 2 | 100.0% | 0.972 | - |
-| date | 2 | 1 | 50.0% | 0.970 | 0.999 |
-| total | 2 | 2 | 100.0% | 1.000 | - |
+| vendor | 40 | 30 | 75.0% | 0.982 | 0.955 |
+| date | 40 | 20 | 50.0% | 1.000 | 0.994 |
+| total | 40 | 37 | 92.5% | 1.000 | 1.000 |
 
-Latency: median 23.7 s, max 23.7 s per receipt on 1 CPU core.
+Latency: median 23.2 s, max 30.7 s per receipt on 1 CPU core.
+
+
+### Is the model's confidence trustworthy?
+
+| raw score bin | n | observed accuracy |
+|---|---|---|
+| 0.50 - 0.80 | 2 | 0.0% |
+| 0.80 - 0.90 | 2 | 50.0% |
+| 0.90 - 0.95 | 7 | 14.3% |
+| 0.95 - 0.99 | 29 | 72.4% |
+| 0.99 - 1.00 | 80 | 80.0% |
+
+
+### Auto-accept coverage at a chosen error budget
+
+| error budget | raw score policy: coverage | raw: errors in accepted | calibrated: coverage | calibrated: errors in accepted |
+|---|---|---|---|---|
+| 1.0% | 10.0% | 0/6 | 0.0% | 0/0 |
+| 2.0% | 10.0% | 0/6 | 0.0% | 0/0 |
+| 5.0% | 10.0% | 0/6 | 0.0% | 0/0 |
+| 10.0% | 10.0% | 0/6 | 0.0% | 0/0 |
+| 20.0% | 36.7% | 1/22 | 36.7% | 1/22 |
+
+
+If you simply auto-accept everything the model is at least this sure about:
+
+| raw score cut | coverage | errors in accepted |
+|---|---|---|
+| 0.90 | 100.0% | 13/60 |
+| 0.95 | 100.0% | 13/60 |
+| 0.99 | 100.0% | 13/60 |
+
+Wrong fields: 33, caught by validator or review queue 33, silently accepted 0.
 
 
 ### Difficult cases
 
 | case | receipts | fields correct | all-fields-correct receipts | arithmetic ok |
 |---|---|---|---|---|
-| real-scan | 2 | 83.3% | 1/2 | 2/2 |
+| real-scan | 40 | 72.5% | 12/40 | 20/40 |
 
 
 ## What VisionPsy2 contributes
