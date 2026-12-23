@@ -48,6 +48,9 @@ Nothing leaves the machine. No account, no key, no network call at run time.
 ## Run it
 
 ```bash
+# 0. the only Python dependency
+pip install -r requirements.txt      # Pillow; numpy is optional
+
 # 1. weights (~578 MB) and a CPU build of llama.cpp — one command each
 ./scripts/download_model.sh
 ./scripts/build_llama.sh            # prebuilt binary for the pinned tag; TILL_BUILD_FROM_SOURCE=1 to compile
@@ -61,6 +64,14 @@ python3 -m till.cli run --receipts data/demo/receipts --statement data/demo/stat
 Requirements: Python 3.10+, `Pillow`, `numpy` (optional), ~2 GB RAM. No GPU needed. CPU-only is the tested
 configuration: **1 vCPU, 2 GB RAM, no GPU** — the numbers in `RESULTS.md` were measured there, at
 20–45 s per receipt.
+
+## Tests
+
+```bash
+python3 tests/run_tests.py     # 18 tests, standard library only, no model needed, ~0.2 s
+```
+The same modules run under `pytest -q` if you have it. They cover the deterministic parts: amount and date
+parsing, currency normalisation, arithmetic validation, one-to-one matching, calibration and the risk model.
 
 ## Reproduce the numbers
 
