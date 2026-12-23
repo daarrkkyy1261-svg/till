@@ -252,6 +252,7 @@ def main() -> None:
 
     out: list[str] = []
     out.append("# Results\n")
+    out.append("Line items, measured field by field: [RESULTS-ITEMS.md](RESULTS-ITEMS.md).\n")
     out.append("Every number here comes from `python3 eval/run_eval.py` against the pinned model, "
                "prompt and seed described in README.md. Raw per-receipt records are in `eval/runs/`.\n")
 

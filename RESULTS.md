@@ -1,5 +1,7 @@
 # Results
 
+Line items, measured field by field: [RESULTS-ITEMS.md](RESULTS-ITEMS.md).
+
 Every number here comes from `python3 eval/run_eval.py` against the pinned model, prompt and seed described in README.md. Raw per-receipt records are in `eval/runs/`.
 
 

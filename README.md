@@ -89,7 +89,7 @@ python3 scripts/fit_policy.py                                       # refit data
 The SROIE sample (`data/sroie/`) is 40 receipts from the ICDAR 2019 SROIE dataset (company, date, total
 annotated), used as a check that the synthetic set is not flattering us.
 
-## Current results (see RESULTS.md for the tables)
+## Current results (see RESULTS.md for the tables, RESULTS-ITEMS.md for line items)
 
 | set | receipts | vendor | date | currency | total | tax | line items |
 |---|---|---|---|---|---|---|---|
