@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -89,7 +90,15 @@ def item_scores(pred_items: list[dict], truth_items: list[dict]) -> dict:
 def load_done(path: Path) -> set[str]:
     if not path.exists():
         return set()
-    return {json.loads(line)["id"] for line in path.read_text().splitlines() if line.strip()}
+    done = set()
+    for line in path.read_text(errors="replace").splitlines():
+        if not line.strip():
+            continue
+        try:
+            done.add(json.loads(line)["id"])
+        except (json.JSONDecodeError, KeyError):
+            continue  # a line torn by an interrupted run is skipped, not fatal
+    return done
 
 
 def synthetic_tasks(dataset_dir: Path) -> list[dict]:
@@ -192,6 +201,7 @@ def main() -> None:
             }
             fh.write(json.dumps(record) + "\n")
             fh.flush()
+            os.fsync(fh.fileno())
             print(f"{task['id']} {record['seconds']}s fields={ {k: v['correct'] for k, v in fields.items()} } "
                   f"items={items['items_matched']}/{items['truth_items']} arith={val.arithmetic_ok}")
         server.stop()

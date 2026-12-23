@@ -111,6 +111,18 @@ DEGRADATIONS_HARD = [
 ]
 
 
+def _mangle(name: str, rnd: random.Random) -> str:
+    """Turn a vendor name into something a bank statement would plausibly print."""
+    words = name.split()
+    short = " ".join(w[:rnd.randint(3, 5)].upper() for w in words[: rnd.randint(1, 2)])
+    prefix = rnd.choice(["SQ *", "POS ", "UPI/", "CARD ", "TST* ", "PAYPAL *", ""])
+    suffix = rnd.choice(["", " BLR", " IN", " 4471", " 0092", " ONLINE"])
+    text = f"{prefix}{short}{suffix}".strip()
+    if rnd.random() < 0.25:  # sometimes the bank truncates hard
+        text = text[: rnd.randint(10, 16)]
+    return text
+
+
 def _font(path: str, size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(path, size)
 
@@ -293,10 +305,9 @@ def main() -> None:
         stmt_month = month
         if stmt_day > 28:
             stmt_day -= 3
-        desc = rnd.choice([
-            f"POS {vendor.name}", f"CARD PURCHASE {vendor.name.title()}",
-            f"UPI {vendor.name.split()[0].title()}", f"{vendor.name.title()} BENGALURU",
-        ])
+        # real statements abbreviate, truncate and prefix the merchant; a description that spells
+        # the vendor out would make the vendor tie-break look better than it is
+        desc = _mangle(vendor.name, rnd)
         statement.append({
             "date": f"{year}-{stmt_month:02d}-{stmt_day:02d}",
             "description": desc,
