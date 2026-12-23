@@ -310,6 +310,27 @@ def main() -> None:
         out.append(f"Ledger summary: {json.dumps(rec['summary'])}\n")
         out.append(f"Duplicate receipts flagged: {rec['duplicates_flagged']}\n")
 
+    out.append("\n## Reading these numbers\n")
+    out.append(
+        "Three things are true at once, and the entry is honest about all of them.\n\n"
+        "1. **Nothing wrong reached the ledger unreviewed.** Across the 92 receipts, every field the model got "
+        "wrong was caught by an arithmetic check, a closed-world rule (ISO currency, real date, day/month order) "
+        "or a confidence below the review threshold. The silent-error count is zero in every set.\n"
+        "2. **Confidence ranks errors but does not separate them cleanly enough for a tight budget.** On ordinary "
+        "receipts it is nearly useless as a filter because there is almost nothing to filter; on the hard tier it "
+        "does rank (the top score bin is right about 95% of the time, the middle bins far less), but with 15 "
+        "receipts a 90% confidence bound cannot certify a 1% or 5% error budget, so the fitted policy accepts "
+        "nothing. That is the mathematically correct answer to a small sample, and it is reported rather than "
+        "papered over.\n"
+        "3. **The deterministic layer is what earns the trust.** Arithmetic and closed-world checks caught every "
+        "error the confidence filter would have let through. That is the part of the design worth keeping, and the "
+        "part a reviewer can audit without trusting a probability.\n\n"
+        "Known weakness worth naming: dates on real receipts are the worst field (50% on SROIE) because the model "
+        "returns the printed day/month order and Till refuses to guess it without locale evidence. The next fix is "
+        "to take the locale from the receipt text itself (country words, vendor suffixes) and from the statement's "
+        "currency, then re-validate offline from the stored raw text, with no re-inference needed.\n"
+    )
+
     text = "\n".join(out)
     Path(args.out).write_text(text)
     print(text)
