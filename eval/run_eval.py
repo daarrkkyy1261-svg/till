@@ -30,8 +30,8 @@ def norm_text(s: str | None) -> str:
 
 
 def field_correct(name: str, predicted, truth) -> bool | None:
-    if truth is None and predicted in (None, "", []):
-        return None
+    if truth is None:
+        return None  # not annotated in this dataset (SROIE has no currency or tax) -> not scored
     if name == "total":
         p, t = parse_amount(predicted), parse_amount(truth)
         if p is None or t is None:

@@ -23,6 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from till.calibrate import Isotonic, choose_policy, measure, split_indices  # noqa: E402
+from eval.run_eval import field_correct  # noqa: E402
 from till.match import ReceiptRecord, StatementLine, reconcile  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -53,11 +54,9 @@ def field_table(records: list[dict]) -> tuple[list[str], dict]:
         correct = sum(1 for _, ok in rows if ok)
         scores_ok = [s for s, ok in rows if ok and s is not None]
         scores_bad = [s for s, ok in rows if not ok and s is not None]
-        lines.append(
-            f"| {f} | {n} | {correct} | {pct(correct / n)} | "
-            f"{statistics.median(scores_ok):.3f} | "
-            f"{(f'{statistics.median(scores_bad):.3f}' if scores_bad else '-')} |"
-        )
+        med_ok = f"{statistics.median(scores_ok):.3f}" if scores_ok else "-"
+        med_bad = f"{statistics.median(scores_bad):.3f}" if scores_bad else "-"
+        lines.append(f"| {f} | {n} | {correct} | {pct(correct / n)} | {med_ok} | {med_bad} |")
         overall[f] = {"n": n, "correct": correct, "accuracy": correct / n}
     return lines, overall
 

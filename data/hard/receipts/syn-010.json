@@ -1,0 +1,41 @@
+{
+ "vendor": "QUICKMART EXPRESS",
+ "date": "2026-12-26",
+ "currency": "INR",
+ "total": 809.55,
+ "tax": 38.55,
+ "items": [
+  {
+   "description": "BREAD WHOLE WHEAT",
+   "qty": 1,
+   "unit_price": 55.0,
+   "line_total": 55.0
+  },
+  {
+   "description": "MILK 500ML",
+   "qty": 2,
+   "unit_price": 34.0,
+   "line_total": 68.0
+  },
+  {
+   "description": "BISCUITS 200G",
+   "qty": 2,
+   "unit_price": 45.0,
+   "line_total": 90.0
+  },
+  {
+   "description": "HAND WASH 200ML",
+   "qty": 2,
+   "unit_price": 99.0,
+   "line_total": 198.0
+  },
+  {
+   "description": "BATTERIES AA 4S",
+   "qty": 3,
+   "unit_price": 120.0,
+   "line_total": 360.0
+  }
+ ],
+ "date_printed": "26/12/2026",
+ "degradation": "fold"
+}

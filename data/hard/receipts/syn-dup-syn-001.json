@@ -1,0 +1,35 @@
+{
+ "vendor": "GREENLEAF GROCERS",
+ "date": "2026-12-15",
+ "currency": "INR",
+ "total": 2722.65,
+ "tax": 129.65,
+ "items": [
+  {
+   "description": "SOURDOUGH LOAF",
+   "qty": 1,
+   "unit_price": 220.0,
+   "line_total": 220.0
+  },
+  {
+   "description": "ARABICA COFFEE BEANS 500G",
+   "qty": 2,
+   "unit_price": 649.0,
+   "line_total": 1298.0
+  },
+  {
+   "description": "FREE RANGE EGGS 6S",
+   "qty": 3,
+   "unit_price": 145.0,
+   "line_total": 435.0
+  },
+  {
+   "description": "BASIL PESTO 190G",
+   "qty": 2,
+   "unit_price": 320.0,
+   "line_total": 640.0
+  }
+ ],
+ "date_printed": "15-12-2026",
+ "degradation": "severe_blur"
+}

@@ -1,0 +1,17 @@
+{
+ "vendor": "SRI LAKSHMI PROVISIONS",
+ "date": "2026-12-05",
+ "currency": "INR",
+ "total": 2831.85,
+ "tax": 134.85,
+ "items": [
+  {
+   "description": "BASMATI RICE 5KG",
+   "qty": 3,
+   "unit_price": 899.0,
+   "line_total": 2697.0
+  }
+ ],
+ "date_printed": "05/12/2026",
+ "degradation": "rotated"
+}

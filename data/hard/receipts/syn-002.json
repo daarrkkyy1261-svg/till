@@ -1,0 +1,29 @@
+{
+ "vendor": "SRI LAKSHMI PROVISIONS",
+ "date": "2026-10-23",
+ "currency": "INR",
+ "total": 176.4,
+ "tax": 8.4,
+ "items": [
+  {
+   "description": "ROCK SALT 1KG",
+   "qty": 1,
+   "unit_price": 28.0,
+   "line_total": 28.0
+  },
+  {
+   "description": "TURMERIC 100G",
+   "qty": 2,
+   "unit_price": 44.0,
+   "line_total": 88.0
+  },
+  {
+   "description": "SUGAR 1KG",
+   "qty": 1,
+   "unit_price": 52.0,
+   "line_total": 52.0
+  }
+ ],
+ "date_printed": "23-10-2026",
+ "degradation": "heavy_fade"
+}

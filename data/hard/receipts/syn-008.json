@@ -1,0 +1,23 @@
+{
+ "vendor": "HOTEL CASA VERDE",
+ "date": "2026-10-07",
+ "currency": "EUR",
+ "total": 32.6,
+ "tax": 6.1,
+ "items": [
+  {
+   "description": "CITY TAX",
+   "qty": 2,
+   "unit_price": 4.0,
+   "line_total": 8.0
+  },
+  {
+   "description": "BREAKFAST BUFFET",
+   "qty": 1,
+   "unit_price": 18.5,
+   "line_total": 18.5
+  }
+ ],
+ "date_printed": "07/10/2026",
+ "degradation": "severe_blur"
+}

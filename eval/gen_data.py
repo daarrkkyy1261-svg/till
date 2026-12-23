@@ -101,6 +101,15 @@ DEGRADATIONS = [
     "crop", "low_res", "skew_blur",
 ]
 
+# The hard tier exists because the model turned out to be good at the ordinary tier: with only two
+# wrong fields in 185 there is no error signal to calibrate against. These cases are the ones a real
+# shoebox contains: a receipt photographed sideways, one folded over a staple, one held under a lamp,
+# one so faded the print is barely there, one with the total torn off.
+DEGRADATIONS_HARD = [
+    "severe_blur", "heavy_fade", "fold", "occlusion", "rotated", "tiny", "no_total",
+    "severe_blur", "heavy_fade", "fold", "occlusion", "rotated", "tiny", "no_total",
+]
+
 
 def _font(path: str, size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(path, size)
@@ -202,6 +211,34 @@ def apply_degradation(img: Image.Image, kind: str, rnd: random.Random) -> Image.
         w, h = img.size
         small = img.resize((int(w * 0.45), int(h * 0.45)), Image.BILINEAR)
         out = small.resize((w, h), Image.BICUBIC)
+    elif kind == "severe_blur":
+        out = img.filter(ImageFilter.GaussianBlur(rnd.uniform(1.8, 2.6)))
+    elif kind == "heavy_fade":
+        out = img.point(lambda p: min(255, int(p * 0.30 + 165)))
+    elif kind == "fold":
+        out = img.copy()
+        d = ImageDraw.Draw(out)
+        y = int(out.size[1] * rnd.uniform(0.35, 0.65))
+        d.rectangle([0, y - 12, out.size[0], y + 12], fill=235)
+        d.line([(0, y), (out.size[0], y + rnd.randint(-6, 6))], fill=200, width=3)
+        out = out.filter(ImageFilter.GaussianBlur(0.5))
+    elif kind == "occlusion":
+        out = img.copy()
+        d = ImageDraw.Draw(out)
+        w, h = out.size
+        x0, y0 = rnd.randint(int(w * 0.3), int(w * 0.55)), rnd.randint(int(h * 0.25), int(h * 0.6))
+        d.rectangle([x0, y0, x0 + int(w * 0.22), y0 + int(h * 0.28)], fill=190)
+        out = out.filter(ImageFilter.GaussianBlur(0.6))
+    elif kind == "rotated":
+        out = img.rotate(90, expand=True, fillcolor=210)
+        out = out.filter(ImageFilter.GaussianBlur(0.3))
+    elif kind == "tiny":
+        w, h = img.size
+        small = img.resize((int(w * 0.28), int(h * 0.28)), Image.BILINEAR)
+        out = small.resize((w, h), Image.BICUBIC)
+    elif kind == "no_total":
+        w, h = img.size
+        out = img.crop((0, 0, w, int(h * 0.72))).filter(ImageFilter.GaussianBlur(0.4))
     elif kind == "skew_blur":
         out = img.rotate(rnd.uniform(-4.0, 4.0), expand=True, fillcolor=210, resample=Image.BICUBIC)
         out = out.filter(ImageFilter.GaussianBlur(0.8)).point(lambda p: min(255, int(p * 0.7 + 90)))
@@ -220,6 +257,7 @@ def main() -> None:
     ap.add_argument("--out", default="data/synthetic")
     ap.add_argument("--count", type=int, default=36)
     ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--tier", default="normal", choices=["normal", "hard"])
     args = ap.parse_args()
 
     rnd = random.Random(args.seed)
@@ -239,8 +277,11 @@ def main() -> None:
         img, truth = build_receipt(vendor, rnd, printed, n_items)
         truth["date"] = date_iso  # canonical truth, printed form kept separately
         truth["date_printed"] = printed
-        kind = DEGRADATIONS[i % len(DEGRADATIONS)]
+        pool = DEGRADATIONS_HARD if args.tier == "hard" else DEGRADATIONS
+        kind = pool[i % len(pool)]
         truth["degradation"] = kind
+        if kind == "no_total":
+            truth["total_visible"] = False
         img = apply_degradation(img, kind, rnd)
         rid = f"syn-{start+i:03d}"
         img.save(out / "receipts" / f"{rid}.png")

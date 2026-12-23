@@ -1,0 +1,23 @@
+{
+ "vendor": "NORTHWIND PHARMACY",
+ "date": "2026-11-12",
+ "currency": "INR",
+ "total": 520.8,
+ "tax": 55.8,
+ "items": [
+  {
+   "description": "PARACETAMOL 500MG 15S",
+   "qty": 1,
+   "unit_price": 45.0,
+   "line_total": 45.0
+  },
+  {
+   "description": "DIGITAL THERMOMETER",
+   "qty": 1,
+   "unit_price": 420.0,
+   "line_total": 420.0
+  }
+ ],
+ "date_printed": "12/11/2026",
+ "degradation": "rotated"
+}

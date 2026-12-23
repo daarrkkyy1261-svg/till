@@ -1,0 +1,17 @@
+{
+ "vendor": "HARDWARE HOUSE",
+ "date": "2026-12-13",
+ "currency": "INR",
+ "total": 755.2,
+ "tax": 115.2,
+ "items": [
+  {
+   "description": "DRILL BIT SET 8PC",
+   "qty": 1,
+   "unit_price": 640.0,
+   "line_total": 640.0
+  }
+ ],
+ "date_printed": "13-12-2026",
+ "degradation": "fold"
+}
