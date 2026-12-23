@@ -90,7 +90,9 @@ def review_decision(result: ReceiptResult, policy: Policy | None, iso: Isotonic 
             reason = next(i["detail"] for i in result.issues if i["path"] == path)
         elif score is None:
             reason = "no confidence available for this field"
-        elif risk_model is not None:
+        elif risk_model is not None and path.split(".")[0] in risk_module.FIELDS:
+            # the risk model is fitted on the five receipt-level fields; line items have no
+            # per-field labels yet, so they are only reviewed when a rule caught them
             field_name = path.split(".")[0]
             features = risk_module.field_features(score, False, result.arithmetic_ok, field_name)
             p_wrong = risk_model.risk(features)
