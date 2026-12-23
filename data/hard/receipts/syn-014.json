@@ -1,9 +1,9 @@
 {
  "vendor": "BLUE TOKAI CAFE",
- "date": "2026-11-01",
+ "date": "2026-12-14",
  "currency": "INR",
- "total": 1428.0,
- "tax": 68.0,
+ "total": 483.0,
+ "tax": 23.0,
  "items": [
   {
    "description": "CHICKEN SANDWICH",
@@ -12,31 +12,13 @@
    "line_total": 320.0
   },
   {
-   "description": "COLD BREW 350ML",
-   "qty": 1,
-   "unit_price": 220.0,
-   "line_total": 220.0
-  },
-  {
    "description": "CROISSANT",
    "qty": 1,
    "unit_price": 140.0,
    "line_total": 140.0
-  },
-  {
-   "description": "CAPPUCCINO",
-   "qty": 2,
-   "unit_price": 180.0,
-   "line_total": 360.0
-  },
-  {
-   "description": "BROWNIE",
-   "qty": 2,
-   "unit_price": 160.0,
-   "line_total": 320.0
   }
  ],
- "date_printed": "01/11/2026",
+ "date_printed": "14-12-2026",
  "degradation": "no_total",
  "total_visible": false
 }

@@ -1,10 +1,16 @@
 {
  "vendor": "NORTHWIND PHARMACY",
- "date": "2026-11-12",
+ "date": "2026-12-20",
  "currency": "INR",
- "total": 520.8,
- "tax": 55.8,
+ "total": 2514.4,
+ "tax": 269.4,
  "items": [
+  {
+   "description": "SURGICAL MASK 50S",
+   "qty": 2,
+   "unit_price": 275.0,
+   "line_total": 550.0
+  },
   {
    "description": "PARACETAMOL 500MG 15S",
    "qty": 1,
@@ -12,12 +18,24 @@
    "line_total": 45.0
   },
   {
+   "description": "VITAMIN D3 60S",
+   "qty": 2,
+   "unit_price": 340.0,
+   "line_total": 680.0
+  },
+  {
    "description": "DIGITAL THERMOMETER",
-   "qty": 1,
+   "qty": 2,
    "unit_price": 420.0,
-   "line_total": 420.0
+   "line_total": 840.0
+  },
+  {
+   "description": "ANTISEPTIC CREAM 20G",
+   "qty": 1,
+   "unit_price": 130.0,
+   "line_total": 130.0
   }
  ],
- "date_printed": "12/11/2026",
+ "date_printed": "20/12/2026",
  "degradation": "rotated"
 }

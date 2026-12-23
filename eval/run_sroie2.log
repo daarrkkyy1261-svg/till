@@ -4,3 +4,8 @@ X51005230648 22.19s fields={'vendor': True, 'date': True, 'total': False} items=
 X51005230657 26.3s fields={'vendor': True, 'date': True, 'total': True} items=0/0 arith=False
 X51005230659 22.48s fields={'vendor': True, 'date': False, 'total': True} items=0/0 arith=True
 X51005268275 48.39s fields={'vendor': True, 'date': True, 'total': True} items=0/0 arith=True
+X51005268408 30.77s fields={'vendor': True, 'date': True, 'total': False} items=0/0 arith=False
+X51005288570 22.12s fields={'vendor': True, 'date': False, 'total': False} items=0/0 arith=False
+X51005301666 6.39s fields={'vendor': True, 'date': True, 'total': True} items=0/0 arith=True
+X51005337867 33.12s fields={'vendor': False, 'date': False, 'total': True} items=0/0 arith=False
+X51005337877 25.58s fields={'vendor': True, 'date': True, 'total': True} items=0/0 arith=False

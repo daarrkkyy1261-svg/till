@@ -1,23 +1,35 @@
 {
  "vendor": "HOTEL CASA VERDE",
- "date": "2026-10-07",
+ "date": "2026-12-08",
  "currency": "EUR",
- "total": 32.6,
- "tax": 6.1,
+ "total": 394.22,
+ "tax": 73.72,
  "items": [
   {
-   "description": "CITY TAX",
+   "description": "BREAKFAST BUFFET",
    "qty": 2,
-   "unit_price": 4.0,
-   "line_total": 8.0
+   "unit_price": 18.5,
+   "line_total": 37.0
   },
   {
-   "description": "BREAKFAST BUFFET",
+   "description": "CITY TAX",
    "qty": 1,
-   "unit_price": 18.5,
-   "line_total": 18.5
+   "unit_price": 4.0,
+   "line_total": 4.0
+  },
+  {
+   "description": "MINIBAR WATER",
+   "qty": 1,
+   "unit_price": 3.5,
+   "line_total": 3.5
+  },
+  {
+   "description": "ROOM 412 1 NIGHT",
+   "qty": 2,
+   "unit_price": 138.0,
+   "line_total": 276.0
   }
  ],
- "date_printed": "07/10/2026",
+ "date_printed": "08/12/2026",
  "degradation": "severe_blur"
 }

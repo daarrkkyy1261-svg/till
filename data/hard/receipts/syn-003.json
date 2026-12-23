@@ -1,17 +1,53 @@
 {
  "vendor": "HARDWARE HOUSE",
- "date": "2026-12-13",
+ "date": "2026-12-28",
  "currency": "INR",
- "total": 755.2,
- "tax": 115.2,
+ "total": 3091.6,
+ "tax": 471.6,
  "items": [
   {
-   "description": "DRILL BIT SET 8PC",
+   "description": "HINGE 4IN STAINLESS",
    "qty": 1,
+   "unit_price": 175.0,
+   "line_total": 175.0
+  },
+  {
+   "description": "WOOD GLUE 250ML",
+   "qty": 1,
+   "unit_price": 310.0,
+   "line_total": 310.0
+  },
+  {
+   "description": "SANDPAPER 120 GRIT",
+   "qty": 3,
+   "unit_price": 45.0,
+   "line_total": 135.0
+  },
+  {
+   "description": "PLASTIC PLUGS 50PCS",
+   "qty": 1,
+   "unit_price": 60.0,
+   "line_total": 60.0
+  },
+  {
+   "description": "MASKING TAPE 24MM",
+   "qty": 2,
+   "unit_price": 90.0,
+   "line_total": 180.0
+  },
+  {
+   "description": "WOOD SCREWS 4X40 100PCS",
+   "qty": 2,
+   "unit_price": 240.0,
+   "line_total": 480.0
+  },
+  {
+   "description": "DRILL BIT SET 8PC",
+   "qty": 2,
    "unit_price": 640.0,
-   "line_total": 640.0
+   "line_total": 1280.0
   }
  ],
- "date_printed": "13-12-2026",
+ "date_printed": "28-12-2026",
  "degradation": "fold"
 }

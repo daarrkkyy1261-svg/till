@@ -67,10 +67,10 @@ class ModelServer:
         model_dir: str | Path | None = None,
         bin_dir: str | Path | None = None,
         threads: int | None = None,
-        ctx: int = 4096,
+        ctx: int = 3072,
         parallel: int = 1,
         image_min_tokens: int = 1024,
-        image_max_tokens: int = 2048,
+        image_max_tokens: int = 1024,
         external_url: str | None = None,
         log_path: str | Path | None = None,
     ) -> None:

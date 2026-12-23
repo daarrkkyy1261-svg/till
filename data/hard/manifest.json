@@ -43,31 +43,19 @@
    "id": "syn-002",
    "truth": {
     "vendor": "SRI LAKSHMI PROVISIONS",
-    "date": "2026-10-23",
+    "date": "2026-11-17",
     "currency": "INR",
-    "total": 176.4,
-    "tax": 8.4,
+    "total": 572.25,
+    "tax": 27.25,
     "items": [
      {
-      "description": "ROCK SALT 1KG",
+      "description": "ATTA 10KG",
       "qty": 1,
-      "unit_price": 28.0,
-      "line_total": 28.0
-     },
-     {
-      "description": "TURMERIC 100G",
-      "qty": 2,
-      "unit_price": 44.0,
-      "line_total": 88.0
-     },
-     {
-      "description": "SUGAR 1KG",
-      "qty": 1,
-      "unit_price": 52.0,
-      "line_total": 52.0
+      "unit_price": 545.0,
+      "line_total": 545.0
      }
     ],
-    "date_printed": "23-10-2026",
+    "date_printed": "17/11/2026",
     "degradation": "heavy_fade"
    }
   },
@@ -75,19 +63,55 @@
    "id": "syn-003",
    "truth": {
     "vendor": "HARDWARE HOUSE",
-    "date": "2026-12-13",
+    "date": "2026-12-28",
     "currency": "INR",
-    "total": 755.2,
-    "tax": 115.2,
+    "total": 3091.6,
+    "tax": 471.6,
     "items": [
      {
-      "description": "DRILL BIT SET 8PC",
+      "description": "HINGE 4IN STAINLESS",
       "qty": 1,
+      "unit_price": 175.0,
+      "line_total": 175.0
+     },
+     {
+      "description": "WOOD GLUE 250ML",
+      "qty": 1,
+      "unit_price": 310.0,
+      "line_total": 310.0
+     },
+     {
+      "description": "SANDPAPER 120 GRIT",
+      "qty": 3,
+      "unit_price": 45.0,
+      "line_total": 135.0
+     },
+     {
+      "description": "PLASTIC PLUGS 50PCS",
+      "qty": 1,
+      "unit_price": 60.0,
+      "line_total": 60.0
+     },
+     {
+      "description": "MASKING TAPE 24MM",
+      "qty": 2,
+      "unit_price": 90.0,
+      "line_total": 180.0
+     },
+     {
+      "description": "WOOD SCREWS 4X40 100PCS",
+      "qty": 2,
+      "unit_price": 240.0,
+      "line_total": 480.0
+     },
+     {
+      "description": "DRILL BIT SET 8PC",
+      "qty": 2,
       "unit_price": 640.0,
-      "line_total": 640.0
+      "line_total": 1280.0
      }
     ],
-    "date_printed": "13-12-2026",
+    "date_printed": "28-12-2026",
     "degradation": "fold"
    }
   },
@@ -95,43 +119,19 @@
    "id": "syn-004",
    "truth": {
     "vendor": "BLUE TOKAI CAFE",
-    "date": "2026-12-21",
+    "date": "2026-12-28",
     "currency": "INR",
-    "total": 1302.0,
-    "tax": 62.0,
+    "total": 441.0,
+    "tax": 21.0,
     "items": [
      {
-      "description": "BROWNIE",
-      "qty": 1,
-      "unit_price": 160.0,
-      "line_total": 160.0
-     },
-     {
-      "description": "CHICKEN SANDWICH",
-      "qty": 1,
-      "unit_price": 320.0,
-      "line_total": 320.0
-     },
-     {
-      "description": "CAPPUCCINO",
-      "qty": 1,
-      "unit_price": 180.0,
-      "line_total": 180.0
-     },
-     {
-      "description": "COLD BREW 350ML",
-      "qty": 2,
-      "unit_price": 220.0,
-      "line_total": 440.0
-     },
-     {
       "description": "CROISSANT",
-      "qty": 1,
+      "qty": 3,
       "unit_price": 140.0,
-      "line_total": 140.0
+      "line_total": 420.0
      }
     ],
-    "date_printed": "21/12/2026",
+    "date_printed": "28/12/2026",
     "degradation": "occlusion"
    }
   },
@@ -139,11 +139,17 @@
    "id": "syn-005",
    "truth": {
     "vendor": "NORTHWIND PHARMACY",
-    "date": "2026-11-12",
+    "date": "2026-12-20",
     "currency": "INR",
-    "total": 520.8,
-    "tax": 55.8,
+    "total": 2514.4,
+    "tax": 269.4,
     "items": [
+     {
+      "description": "SURGICAL MASK 50S",
+      "qty": 2,
+      "unit_price": 275.0,
+      "line_total": 550.0
+     },
      {
       "description": "PARACETAMOL 500MG 15S",
       "qty": 1,
@@ -151,13 +157,25 @@
       "line_total": 45.0
      },
      {
+      "description": "VITAMIN D3 60S",
+      "qty": 2,
+      "unit_price": 340.0,
+      "line_total": 680.0
+     },
+     {
       "description": "DIGITAL THERMOMETER",
-      "qty": 1,
+      "qty": 2,
       "unit_price": 420.0,
-      "line_total": 420.0
+      "line_total": 840.0
+     },
+     {
+      "description": "ANTISEPTIC CREAM 20G",
+      "qty": 1,
+      "unit_price": 130.0,
+      "line_total": 130.0
      }
     ],
-    "date_printed": "12/11/2026",
+    "date_printed": "20/12/2026",
     "degradation": "rotated"
    }
   },
@@ -165,17 +183,11 @@
    "id": "syn-006",
    "truth": {
     "vendor": "AMAZON MARKETPLACE",
-    "date": "2026-10-22",
+    "date": "2026-10-05",
     "currency": "INR",
-    "total": 5776.1,
-    "tax": 881.1,
+    "total": 7306.56,
+    "tax": 1114.56,
     "items": [
-     {
-      "description": "HDMI ADAPTER 4K",
-      "qty": 1,
-      "unit_price": 799.0,
-      "line_total": 799.0
-     },
      {
       "description": "CABLE TIES 100PCS",
       "qty": 2,
@@ -187,9 +199,27 @@
       "qty": 2,
       "unit_price": 1899.0,
       "line_total": 3798.0
+     },
+     {
+      "description": "HDMI ADAPTER 4K",
+      "qty": 1,
+      "unit_price": 799.0,
+      "line_total": 799.0
+     },
+     {
+      "description": "MOUSE PAD XL",
+      "qty": 2,
+      "unit_price": 449.0,
+      "line_total": 898.0
+     },
+     {
+      "description": "USB-C CABLE 2M",
+      "qty": 1,
+      "unit_price": 399.0,
+      "line_total": 399.0
      }
     ],
-    "date_printed": "22/10/2026",
+    "date_printed": "05/10/2026",
     "degradation": "tiny"
    }
   },
@@ -197,31 +227,25 @@
    "id": "syn-007",
    "truth": {
     "vendor": "TRAVELPORT AIRWAYS",
-    "date": "2026-11-06",
+    "date": "2026-10-01",
     "currency": "INR",
-    "total": 3727.5,
-    "tax": 177.5,
+    "total": 1627.5,
+    "tax": 77.5,
     "items": [
      {
-      "description": "BAGGAGE FEE 23KG",
-      "qty": 2,
-      "unit_price": 1200.0,
-      "line_total": 2400.0
-     },
-     {
-      "description": "SEAT SELECTION",
-      "qty": 1,
-      "unit_price": 450.0,
-      "line_total": 450.0
-     },
-     {
       "description": "MEAL VEG",
-      "qty": 2,
+      "qty": 1,
       "unit_price": 350.0,
-      "line_total": 700.0
+      "line_total": 350.0
+     },
+     {
+      "description": "BAGGAGE FEE 23KG",
+      "qty": 1,
+      "unit_price": 1200.0,
+      "line_total": 1200.0
      }
     ],
-    "date_printed": "06/11/2026",
+    "date_printed": "01/10/2026",
     "degradation": "no_total",
     "total_visible": false
    }
@@ -230,25 +254,37 @@
    "id": "syn-008",
    "truth": {
     "vendor": "HOTEL CASA VERDE",
-    "date": "2026-10-07",
+    "date": "2026-12-08",
     "currency": "EUR",
-    "total": 32.6,
-    "tax": 6.1,
+    "total": 394.22,
+    "tax": 73.72,
     "items": [
      {
-      "description": "CITY TAX",
+      "description": "BREAKFAST BUFFET",
       "qty": 2,
-      "unit_price": 4.0,
-      "line_total": 8.0
+      "unit_price": 18.5,
+      "line_total": 37.0
      },
      {
-      "description": "BREAKFAST BUFFET",
+      "description": "CITY TAX",
       "qty": 1,
-      "unit_price": 18.5,
-      "line_total": 18.5
+      "unit_price": 4.0,
+      "line_total": 4.0
+     },
+     {
+      "description": "MINIBAR WATER",
+      "qty": 1,
+      "unit_price": 3.5,
+      "line_total": 3.5
+     },
+     {
+      "description": "ROOM 412 1 NIGHT",
+      "qty": 2,
+      "unit_price": 138.0,
+      "line_total": 276.0
      }
     ],
-    "date_printed": "07/10/2026",
+    "date_printed": "08/12/2026",
     "degradation": "severe_blur"
    }
   },
@@ -256,31 +292,31 @@
    "id": "syn-009",
    "truth": {
     "vendor": "PAPER TRAIL BOOKS",
-    "date": "2026-10-06",
+    "date": "2026-12-22",
     "currency": "INR",
-    "total": 5208.0,
-    "tax": 248.0,
+    "total": 4231.5,
+    "tax": 201.5,
     "items": [
-     {
-      "description": "NOTEBOOK A5 DOT GRID",
-      "qty": 1,
-      "unit_price": 320.0,
-      "line_total": 320.0
-     },
-     {
-      "description": "DESIGNING DATA INTENSIVE APPS",
-      "qty": 3,
-      "unit_price": 1250.0,
-      "line_total": 3750.0
-     },
      {
       "description": "THE PRAGMATIC PROGRAMMER",
       "qty": 1,
       "unit_price": 890.0,
       "line_total": 890.0
+     },
+     {
+      "description": "NOTEBOOK A5 DOT GRID",
+      "qty": 2,
+      "unit_price": 320.0,
+      "line_total": 640.0
+     },
+     {
+      "description": "DESIGNING DATA INTENSIVE APPS",
+      "qty": 2,
+      "unit_price": 1250.0,
+      "line_total": 2500.0
      }
     ],
-    "date_printed": "06/10/2026",
+    "date_printed": "22/12/2026",
     "degradation": "heavy_fade"
    }
   },
@@ -288,11 +324,17 @@
    "id": "syn-010",
    "truth": {
     "vendor": "QUICKMART EXPRESS",
-    "date": "2026-12-26",
+    "date": "2026-10-28",
     "currency": "INR",
-    "total": 809.55,
-    "tax": 38.55,
+    "total": 449.4,
+    "tax": 21.4,
     "items": [
+     {
+      "description": "BATTERIES AA 4S",
+      "qty": 2,
+      "unit_price": 120.0,
+      "line_total": 240.0
+     },
      {
       "description": "BREAD WHOLE WHEAT",
       "qty": 1,
@@ -300,31 +342,19 @@
       "line_total": 55.0
      },
      {
-      "description": "MILK 500ML",
-      "qty": 2,
-      "unit_price": 34.0,
-      "line_total": 68.0
-     },
-     {
-      "description": "BISCUITS 200G",
-      "qty": 2,
-      "unit_price": 45.0,
-      "line_total": 90.0
-     },
-     {
       "description": "HAND WASH 200ML",
-      "qty": 2,
+      "qty": 1,
       "unit_price": 99.0,
-      "line_total": 198.0
+      "line_total": 99.0
      },
      {
-      "description": "BATTERIES AA 4S",
-      "qty": 3,
-      "unit_price": 120.0,
-      "line_total": 360.0
+      "description": "MILK 500ML",
+      "qty": 1,
+      "unit_price": 34.0,
+      "line_total": 34.0
      }
     ],
-    "date_printed": "26/12/2026",
+    "date_printed": "28-10-2026",
     "degradation": "fold"
    }
   },
@@ -332,19 +362,31 @@
    "id": "syn-011",
    "truth": {
     "vendor": "GREENLEAF GROCERS",
-    "date": "2026-10-10",
+    "date": "2026-11-11",
     "currency": "INR",
-    "total": 304.5,
-    "tax": 14.5,
+    "total": 1200.15,
+    "tax": 57.15,
     "items": [
      {
-      "description": "FREE RANGE EGGS 6S",
-      "qty": 2,
-      "unit_price": 145.0,
-      "line_total": 290.0
+      "description": "SOURDOUGH LOAF",
+      "qty": 1,
+      "unit_price": 220.0,
+      "line_total": 220.0
+     },
+     {
+      "description": "OAT MILK 1L",
+      "qty": 3,
+      "unit_price": 285.0,
+      "line_total": 855.0
+     },
+     {
+      "description": "BANANAS 1KG",
+      "qty": 1,
+      "unit_price": 68.0,
+      "line_total": 68.0
      }
     ],
-    "date_printed": "10/10/2026",
+    "date_printed": "11/11/2026",
     "degradation": "occlusion"
    }
   },
@@ -352,19 +394,25 @@
    "id": "syn-012",
    "truth": {
     "vendor": "SRI LAKSHMI PROVISIONS",
-    "date": "2026-12-05",
+    "date": "2026-12-04",
     "currency": "INR",
-    "total": 2831.85,
-    "tax": 134.85,
+    "total": 486.68,
+    "tax": 23.18,
     "items": [
      {
-      "description": "BASMATI RICE 5KG",
-      "qty": 3,
-      "unit_price": 899.0,
-      "line_total": 2697.0
+      "description": "TOOR DAL 1KG",
+      "qty": 1,
+      "unit_price": 178.5,
+      "line_total": 178.5
+     },
+     {
+      "description": "COCONUT OIL 500ML",
+      "qty": 1,
+      "unit_price": 285.0,
+      "line_total": 285.0
      }
     ],
-    "date_printed": "05/12/2026",
+    "date_printed": "04-12-2026",
     "degradation": "rotated"
    }
   },
@@ -372,11 +420,17 @@
    "id": "syn-013",
    "truth": {
     "vendor": "HARDWARE HOUSE",
-    "date": "2026-10-10",
+    "date": "2026-10-02",
     "currency": "INR",
-    "total": 1663.8,
-    "tax": 253.8,
+    "total": 2820.2,
+    "tax": 430.2,
     "items": [
+     {
+      "description": "SANDPAPER 120 GRIT",
+      "qty": 1,
+      "unit_price": 45.0,
+      "line_total": 45.0
+     },
      {
       "description": "DRILL BIT SET 8PC",
       "qty": 1,
@@ -384,25 +438,37 @@
       "line_total": 640.0
      },
      {
-      "description": "WOOD GLUE 250ML",
-      "qty": 2,
-      "unit_price": 310.0,
-      "line_total": 620.0
-     },
-     {
-      "description": "SANDPAPER 120 GRIT",
-      "qty": 2,
-      "unit_price": 45.0,
-      "line_total": 90.0
-     },
-     {
       "description": "PLASTIC PLUGS 50PCS",
-      "qty": 1,
+      "qty": 3,
       "unit_price": 60.0,
-      "line_total": 60.0
+      "line_total": 180.0
+     },
+     {
+      "description": "MASKING TAPE 24MM",
+      "qty": 2,
+      "unit_price": 90.0,
+      "line_total": 180.0
+     },
+     {
+      "description": "WOOD GLUE 250ML",
+      "qty": 3,
+      "unit_price": 310.0,
+      "line_total": 930.0
+     },
+     {
+      "description": "WOOD SCREWS 4X40 100PCS",
+      "qty": 1,
+      "unit_price": 240.0,
+      "line_total": 240.0
+     },
+     {
+      "description": "HINGE 4IN STAINLESS",
+      "qty": 1,
+      "unit_price": 175.0,
+      "line_total": 175.0
      }
     ],
-    "date_printed": "10-10-2026",
+    "date_printed": "02/10/2026",
     "degradation": "tiny"
    }
   },
@@ -410,10 +476,10 @@
    "id": "syn-014",
    "truth": {
     "vendor": "BLUE TOKAI CAFE",
-    "date": "2026-11-01",
+    "date": "2026-12-14",
     "currency": "INR",
-    "total": 1428.0,
-    "tax": 68.0,
+    "total": 483.0,
+    "tax": 23.0,
     "items": [
      {
       "description": "CHICKEN SANDWICH",
@@ -422,31 +488,13 @@
       "line_total": 320.0
      },
      {
-      "description": "COLD BREW 350ML",
-      "qty": 1,
-      "unit_price": 220.0,
-      "line_total": 220.0
-     },
-     {
       "description": "CROISSANT",
       "qty": 1,
       "unit_price": 140.0,
       "line_total": 140.0
-     },
-     {
-      "description": "CAPPUCCINO",
-      "qty": 2,
-      "unit_price": 180.0,
-      "line_total": 360.0
-     },
-     {
-      "description": "BROWNIE",
-      "qty": 2,
-      "unit_price": 160.0,
-      "line_total": 320.0
      }
     ],
-    "date_printed": "01/11/2026",
+    "date_printed": "14-12-2026",
     "degradation": "no_total",
     "total_visible": false
    }
@@ -454,158 +502,158 @@
  ],
  "statement": [
   {
-   "date": "2026-10-08",
-   "description": "UPI Hotel",
-   "amount": 32.6,
-   "currency": "EUR",
-   "receipt_id": "syn-008"
-  },
-  {
-   "date": "2026-10-08",
-   "description": "POS PAPER TRAIL BOOKS",
-   "amount": 5208.0,
-   "currency": "INR",
-   "receipt_id": "syn-009"
-  },
-  {
-   "date": "2026-10-10",
-   "description": "CARD PURCHASE Greenleaf Grocers",
-   "amount": 304.5,
-   "currency": "INR",
-   "receipt_id": "syn-011"
-  },
-  {
-   "date": "2026-10-10",
-   "description": "POS HARDWARE HOUSE",
-   "amount": 1663.8,
-   "currency": "INR",
-   "receipt_id": "syn-013"
-  },
-  {
-   "date": "2026-10-13",
-   "description": "NETFLIX SUBSCRIPTION",
-   "amount": 23162.12,
-   "currency": "INR",
-   "receipt_id": null
-  },
-  {
-   "date": "2026-10-14",
-   "description": "SALARY CREDIT",
-   "amount": 40749.97,
-   "currency": "INR",
-   "receipt_id": null
-  },
-  {
-   "date": "2026-10-22",
-   "description": "UPI Amazon",
-   "amount": 5776.1,
-   "currency": "INR",
-   "receipt_id": "syn-006"
-  },
-  {
-   "date": "2026-10-23",
-   "description": "UPI Sri",
-   "amount": 176.4,
-   "currency": "INR",
-   "receipt_id": "syn-002"
-  },
-  {
-   "date": "2026-11-01",
-   "description": "Blue Tokai Cafe BENGALURU",
-   "amount": 1428.0,
-   "currency": "INR",
-   "receipt_id": "syn-014"
-  },
-  {
-   "date": "2026-11-02",
-   "description": "RENT PAYMENT",
-   "amount": 37208.52,
-   "currency": "INR",
-   "receipt_id": null
-  },
-  {
-   "date": "2026-11-07",
-   "description": "Travelport Airways BENGALURU",
-   "amount": 3727.5,
+   "date": "2026-10-02",
+   "description": "TRAV AIRWA ONLINE",
+   "amount": 1627.5,
    "currency": "INR",
    "receipt_id": "syn-007"
   },
   {
-   "date": "2026-11-14",
-   "description": "Northwind Pharmacy BENGALURU",
-   "amount": 520.8,
+   "date": "2026-10-03",
+   "description": "SQ *HARDW HOUS ONLINE",
+   "amount": 2820.2,
    "currency": "INR",
-   "receipt_id": "syn-005"
+   "receipt_id": "syn-013"
   },
   {
-   "date": "2026-11-25",
-   "description": "INTEREST CREDIT",
-   "amount": 39493.14,
+   "date": "2026-10-05",
+   "description": "CARD AMA 4471",
+   "amount": 7306.56,
    "currency": "INR",
-   "receipt_id": null
+   "receipt_id": "syn-006"
   },
   {
-   "date": "2026-11-26",
+   "date": "2026-10-05",
    "description": "ATM WITHDRAWAL",
-   "amount": 27307.27,
+   "amount": 35892.88,
    "currency": "INR",
    "receipt_id": null
   },
   {
-   "date": "2026-12-05",
-   "description": "Sri Lakshmi Provisions BENGALURU",
-   "amount": 2831.85,
+   "date": "2026-10-11",
+   "description": "RENT PAYMENT",
+   "amount": 17511.29,
+   "currency": "INR",
+   "receipt_id": null
+  },
+  {
+   "date": "2026-10-13",
+   "description": "SALARY CREDIT",
+   "amount": 9742.08,
+   "currency": "INR",
+   "receipt_id": null
+  },
+  {
+   "date": "2026-10-28",
+   "description": "QUIC IN",
+   "amount": 449.4,
+   "currency": "INR",
+   "receipt_id": "syn-010"
+  },
+  {
+   "date": "2026-11-06",
+   "description": "NETFLIX SUBSCRIPTION",
+   "amount": 6976.61,
+   "currency": "INR",
+   "receipt_id": null
+  },
+  {
+   "date": "2026-11-11",
+   "description": "SQ *GRE BLR",
+   "amount": 1200.15,
+   "currency": "INR",
+   "receipt_id": "syn-011"
+  },
+  {
+   "date": "2026-11-14",
+   "description": "SALARY CREDIT",
+   "amount": 11237.2,
+   "currency": "INR",
+   "receipt_id": null
+  },
+  {
+   "date": "2026-11-19",
+   "description": "PAYPAL *SRI LAKS BLR",
+   "amount": 572.25,
+   "currency": "INR",
+   "receipt_id": "syn-002"
+  },
+  {
+   "date": "2026-12-04",
+   "description": "CARD SRI LAK 0092",
+   "amount": 486.68,
    "currency": "INR",
    "receipt_id": "syn-012"
   },
   {
-   "date": "2026-12-09",
-   "description": "ELECTRICITY BILL BESCOM",
-   "amount": 25275.89,
+   "date": "2026-12-04",
+   "description": "INTEREST CREDIT",
+   "amount": 28812.17,
    "currency": "INR",
    "receipt_id": null
   },
   {
-   "date": "2026-12-13",
-   "description": "ELECTRICITY BILL BESCOM",
-   "amount": 38415.47,
+   "date": "2026-12-09",
+   "description": "TRANSFER TO SAVINGS",
+   "amount": 22292.14,
    "currency": "INR",
    "receipt_id": null
+  },
+  {
+   "date": "2026-12-10",
+   "description": "CARD HOTE ONLINE",
+   "amount": 394.22,
+   "currency": "EUR",
+   "receipt_id": "syn-008"
+  },
+  {
+   "date": "2026-12-14",
+   "description": "UPI/BLUE TOKAI 4471",
+   "amount": 483.0,
+   "currency": "INR",
+   "receipt_id": "syn-014"
   },
   {
    "date": "2026-12-15",
-   "description": "UPI Greenleaf",
+   "description": "POS GREEN GRO IN",
    "amount": 2722.65,
    "currency": "INR",
    "receipt_id": "syn-001"
   },
   {
-   "date": "2026-12-15",
-   "description": "UPI Hardware",
-   "amount": 755.2,
+   "date": "2026-12-20",
+   "description": "CARD NOR 0092",
+   "amount": 2514.4,
    "currency": "INR",
-   "receipt_id": "syn-003"
+   "receipt_id": "syn-005"
   },
   {
-   "date": "2026-12-21",
-   "description": "POS BLUE TOKAI CAFE",
-   "amount": 1302.0,
+   "date": "2026-12-22",
+   "description": "PAYPAL *PAPER TRA ONLINE",
+   "amount": 4231.5,
    "currency": "INR",
-   "receipt_id": "syn-004"
+   "receipt_id": "syn-009"
   },
   {
-   "date": "2026-12-24",
-   "description": "SALARY CREDIT",
-   "amount": 19152.14,
+   "date": "2026-12-23",
+   "description": "ATM WITHDRAWAL",
+   "amount": 37599.8,
    "currency": "INR",
    "receipt_id": null
   },
   {
-   "date": "2026-12-27",
-   "description": "Quickmart Express BENGALURU",
-   "amount": 809.55,
+   "date": "2026-12-26",
+   "description": "CARD HARDW BLR",
+   "amount": 3091.6,
    "currency": "INR",
-   "receipt_id": "syn-010"
+   "receipt_id": "syn-003"
+  },
+  {
+   "date": "2026-12-28",
+   "description": "PAYPAL *BLUE TOKA BLR",
+   "amount": 441.0,
+   "currency": "INR",
+   "receipt_id": "syn-004"
   },
   {
    "date": "2026-12-05",

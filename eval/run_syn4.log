@@ -1,0 +1,3 @@
+syn-001 27.65s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+syn-002 23.16s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=2/2 arith=True
+syn-003 25.13s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=3/3 arith=True

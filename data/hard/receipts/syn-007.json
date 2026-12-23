@@ -1,30 +1,24 @@
 {
  "vendor": "TRAVELPORT AIRWAYS",
- "date": "2026-11-06",
+ "date": "2026-10-01",
  "currency": "INR",
- "total": 3727.5,
- "tax": 177.5,
+ "total": 1627.5,
+ "tax": 77.5,
  "items": [
   {
-   "description": "BAGGAGE FEE 23KG",
-   "qty": 2,
-   "unit_price": 1200.0,
-   "line_total": 2400.0
-  },
-  {
-   "description": "SEAT SELECTION",
-   "qty": 1,
-   "unit_price": 450.0,
-   "line_total": 450.0
-  },
-  {
    "description": "MEAL VEG",
-   "qty": 2,
+   "qty": 1,
    "unit_price": 350.0,
-   "line_total": 700.0
+   "line_total": 350.0
+  },
+  {
+   "description": "BAGGAGE FEE 23KG",
+   "qty": 1,
+   "unit_price": 1200.0,
+   "line_total": 1200.0
   }
  ],
- "date_printed": "06/11/2026",
+ "date_printed": "01/10/2026",
  "degradation": "no_total",
  "total_visible": false
 }
