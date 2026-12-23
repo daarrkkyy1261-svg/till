@@ -12,6 +12,8 @@ Built for the VisionPsy Hackathon (Tether QVAC x DoraHacks), track 01 · Everyda
 
 Two-minute demo (narrated, real UI, no mockups): https://daarrkkyy1261-svg.github.io/till/docs/till-demo.mp4
 
+Three worked examples, including a blurred photo and a real scan: [docs/EXAMPLES.md](docs/EXAMPLES.md)
+
 ```
 $ python3 -m till.cli run --receipts data/demo/receipts --statement data/demo/statement.csv --out ledger.json
 7 receipts in 184.2s; 6 fields need review; ledger {'matched': 5, 'unmatched_receipts': 1,
