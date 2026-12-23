@@ -37,7 +37,8 @@ Till does the whole job locally and reports its own uncertainty.
    probability of being correct, and compares it with a threshold chosen so that the error rate among
    *auto-accepted* fields stays inside a budget you pick (default 1%).
 3. **Checks** what arithmetic can check: `qty × unit_price = line_total`, `Σ lines + tax = total`, real ISO
-   currency, real dates, day/month order from the receipt's own locale. A failed check never silently
+   currency, a currency the paper actually supports (the model asserts one even when the receipt prints none),
+   real dates, day/month order from the receipt's own locale. A failed check never silently
    overwrites the model — it files an issue with the original value and, where exactly one repair explains
    the gap, a proposal.
 4. **Reconciles** receipts against statement lines one-to-one, with amount and date as hard filters and vendor
