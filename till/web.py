@@ -24,6 +24,7 @@ from typing import Any
 from urllib.parse import unquote, urlparse
 
 from .pipeline import process, read_statement
+from .validate import parse_amount
 
 ROOT = Path(__file__).resolve().parent.parent
 CORRECTIONS = ROOT / "data" / "corrections.jsonl"
@@ -51,10 +52,16 @@ def _apply_corrections() -> None:
     if not corrections:
         return
     with LOCK:
+        numeric = {"total", "tax", "qty", "unit_price", "line_total"}
         for receipt in STATE["receipts"]:
             for (rid, field), value in corrections.items():
                 if rid != receipt["id"]:
                     continue
+                key = field.split(".")[-1]
+                if key in numeric:
+                    parsed = parse_amount(value)
+                    if parsed is not None:
+                        value = parsed
                 if field.startswith("items."):
                     _, idx, key = field.split(".")
                     try:
@@ -68,6 +75,35 @@ def _apply_corrections() -> None:
             if key in corrections:
                 item["model_value"] = corrections[key]
                 item["reason"] = "corrected by you"
+
+
+def _build_ledger(statement: str, window_days: int = 4) -> None:
+    """Reconcile the current receipts against the statement (also called after a correction)."""
+    from .match import ReceiptRecord, reconcile
+    from .pipeline import read_statement
+
+    lines = read_statement(statement)
+    with LOCK:
+        receipts = [
+            ReceiptRecord(id=r["id"], vendor=r["fields"].get("vendor"), date=r["fields"].get("date"),
+                          total=r["fields"].get("total"), currency=r["fields"].get("currency"),
+                          path=r["path"])
+            for r in STATE["receipts"]
+        ]
+    ledger = reconcile(receipts, lines, window_days=window_days)
+    with LOCK:
+        STATE["ledger"] = {
+            "summary": ledger.summary(),
+            "matches": [{"receipt_id": m.receipt_id, "line_id": m.line_id, "score": m.score,
+                         "reasons": m.reasons,
+                         "amount": next((l.amount for l in lines if l.id == m.line_id), None),
+                         "description": next((l.description for l in lines if l.id == m.line_id), "")}
+                        for m in ledger.matches],
+            "not_expenses": ledger.not_expenses,
+            "unmatched_receipts": ledger.unmatched_receipts,
+            "unmatched_lines": ledger.unmatched_lines,
+            "duplicates": ledger.duplicates,
+        }
 
 
 def run_folder(folder: str, statement: str | None, window_days: int = 4) -> None:
@@ -104,6 +140,7 @@ def run_folder(folder: str, statement: str | None, window_days: int = 4) -> None
             server.stop()
 
         if statement:
+            STATE["statement"] = statement
             lines = read_statement(statement)
             receipts = [
                 ReceiptRecord(id=r["id"], vendor=r["fields"].get("vendor"), date=r["fields"].get("date"),
@@ -384,6 +421,8 @@ class Handler(BaseHTTPRequestHandler):
                 fh.write(json.dumps({"receipt_id": payload["receipt_id"], "field": payload["field"],
                                      "value": payload["value"], "at": time.strftime("%Y-%m-%dT%H:%M:%S")}) + "\n")
             _apply_corrections()
+            if STATE.get("statement"):
+                _build_ledger(STATE["statement"])
             self._json({"saved": True})
             return
         self._send(404, b"not found", "text/plain")
