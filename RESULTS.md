@@ -189,7 +189,7 @@ Deterministic checks that fired on the ordinary tier: arithmetic_line x2, date_p
 
 Receipt-to-statement pairs: 35/36 recovered (precision 100.0%, recall 97.2%).
 
-Ledger summary: {"matched": 35, "unmatched_receipts": 1, "unmatched_lines": 10, "duplicates": 1, "matched_total": 88321.41, "receipt_total": 88321.41, "balanced": true}
+Ledger summary: {"matched": 35, "unmatched_receipts": 1, "unmatched_lines": 9, "duplicates": 1, "not_expenses": 1, "matched_total": 88321.41, "receipt_total": 88321.41, "balanced": true}
 
 Duplicate receipts flagged: [('syn-dup-syn-001', 'possible duplicate of another receipt')]
 
@@ -198,9 +198,31 @@ Duplicate receipts flagged: [('syn-dup-syn-001', 'possible duplicate of another 
 
 Receipt-to-statement pairs: 8/14 recovered (precision 100.0%, recall 57.1%).
 
-Ledger summary: {"matched": 8, "unmatched_receipts": 7, "unmatched_lines": 15, "duplicates": 0, "matched_total": 12894.52, "receipt_total": 12894.52, "balanced": true}
+Ledger summary: {"matched": 8, "unmatched_receipts": 7, "unmatched_lines": 9, "duplicates": 0, "not_expenses": 6, "matched_total": 12894.52, "receipt_total": 12894.52, "balanced": true}
 
 Duplicate receipts flagged: []
+
+
+## Risk model versus raw confidence
+
+The same 380 scored fields, 35 of them wrong, split into a calibration half and a held-out half. The score-only column is the model's own confidence, calibrated and thresholded. The risk model adds the validator's verdict, whether the receipt's arithmetic closed, and which field it is.
+
+| error budget | score only: coverage | score only: errors | risk model: coverage | risk model: errors |
+|---|---|---|---|---|
+| 1% | 0.0% | 0/0 | 0.0% | 0/0 |
+| 2% | 0.0% | 0/0 | 0.0% | 0/0 |
+| 5% | 29.5% | 0/56 | 82.1% | 5/156 |
+| 10% | 93.2% | 9/177 | 95.3% | 11/181 |
+
+Risk-coverage on the held-out half (accept the fields the model is most sure about):
+
+| share accepted | fields | error rate |
+|---|---|---|
+| 10% | 19 | 0.0% |
+| 25% | 47 | 0.0% |
+| 50% | 95 | 1.1% |
+| 75% | 142 | 1.4% |
+| 100% | 190 | 8.4% |
 
 
 ## Reading these numbers

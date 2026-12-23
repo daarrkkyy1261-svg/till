@@ -83,10 +83,12 @@ Across all 92 receipts, **zero wrong fields reached the ledger unreviewed**: eve
 arithmetic check, a closed-world rule, or a confidence below the review threshold. Reconciliation on the
 ordinary set recovers 35 of 36 receipt-to-statement pairs, flags the duplicate, and balances.
 
-The confidence layer is honest about its limits: on these sample sizes it cannot certify a 1% or 5% error
-budget, so the fitted policy only starts accepting fields at a 20% budget. The deterministic layer is what
-earns the trust; the probability is a ranking signal. RESULTS.md says this in the numbers rather than
-pretending otherwise.
+Raw confidence alone cannot certify a tight error budget on this sample: thresholded on its own it accepts
+nothing at 1% or 2% and only 30% of fields at 5%. Adding the evidence the pipeline already has — the
+validator's verdict, whether the receipt's arithmetic closed, and which field it is — to a small logistic
+risk model changes that: at a 5% budget it auto-accepts 82% of fields with a 3% observed error on the
+held-out half, and the top half of fields by predicted risk are wrong 1.1% of the time. Weights ship in
+`data/risk_model.json`; `scripts/fit_risk.py` refits them. RESULTS.md has both columns side by side.
 
 ## Where the model is weak, and what we do about it
 

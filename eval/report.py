@@ -340,6 +340,22 @@ def main() -> None:
         out.append(f"Ledger summary: {json.dumps(rec['summary'])}\n")
         out.append(f"Duplicate receipts flagged: {rec['duplicates_flagged']}\n")
 
+    try:
+        from eval.risk_model import comparison
+        table, extra = comparison(synthetic + hard + sroie)
+        if table:
+            out.append("\n## Risk model versus raw confidence\n")
+            out.append(f"The same {extra['n_fields']} scored fields, {extra['n_wrong']} of them wrong, split "
+                       "into a calibration half and a held-out half. The score-only column is the model's own "
+                       "confidence, calibrated and thresholded. The risk model adds the validator's verdict, "
+                       "whether the receipt's arithmetic closed, and which field it is.\n")
+            out.extend(table)
+            out.append("\nRisk-coverage on the held-out half (accept the fields the model is most sure about):\n")
+            out.extend(["| share accepted | fields | error rate |", "|---|---|---|"] + extra["curve"])
+            out.append("")
+    except Exception as exc:  # a missing dependency must not break the whole report
+        out.append(f"\n(risk model section skipped: {type(exc).__name__}: {exc})\n")
+
     out.append("\n## Reading these numbers\n")
     out.append(
         "Three things are true at once, and the entry is honest about all of them.\n\n"

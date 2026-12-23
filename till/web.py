@@ -120,6 +120,8 @@ def run_folder(folder: str, statement: str | None, window_days: int = 4) -> None
         from .match import ReceiptRecord, reconcile
 
         policy, iso = load_policy()
+        from .risk import load as load_risk
+        risk_model = load_risk()
         server = ModelServer().start()
         try:
             for path in paths:
@@ -134,7 +136,8 @@ def run_folder(folder: str, statement: str | None, window_days: int = 4) -> None
                 with LOCK:
                     STATE["receipts"].append(result.as_dict())
                     STATE["done"] = len(STATE["receipts"])
-                    STATE["review_queue"].extend(r.__dict__ for r in review_decision(result, policy, iso))
+                    STATE["review_queue"].extend(
+                        r.__dict__ for r in review_decision(result, policy, iso, risk_model))
                 _apply_corrections()
         finally:
             server.stop()

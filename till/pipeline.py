@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 from .calibrate import Isotonic, Policy
+from . import risk as risk_module
 from .extract import Extraction, extract
 from .match import Ledger, ReceiptRecord, StatementLine, reconcile
 from .model import ModelServer
@@ -67,8 +68,15 @@ def load_policy(path: str | Path | None = None) -> tuple[Policy | None, Isotonic
     return policy, iso
 
 
-def review_decision(result: ReceiptResult, policy: Policy | None, iso: Isotonic | None) -> list[ReviewItem]:
-    """Fields that should not be auto-accepted: low confidence, or a failed check."""
+def review_decision(result: ReceiptResult, policy: Policy | None, iso: Isotonic | None,
+                    risk_model: "risk_module.RiskModel | None" = None) -> list[ReviewItem]:
+    """Fields that should not be auto-accepted.
+
+    A failed deterministic check always goes to review. Otherwise the fitted risk model decides,
+    using the model score, the validator verdict, whether the receipt's arithmetic closed, and
+    which field it is. Without a risk model we fall back to the calibrated score policy, and
+    without that to flagging only what the rules caught.
+    """
     items: list[ReviewItem] = []
     issue_paths = {i["path"] for i in result.issues}
     flat = {k: v for k, v in result.fields.items() if not isinstance(v, list)}
@@ -82,6 +90,13 @@ def review_decision(result: ReceiptResult, policy: Policy | None, iso: Isotonic 
             reason = next(i["detail"] for i in result.issues if i["path"] == path)
         elif score is None:
             reason = "no confidence available for this field"
+        elif risk_model is not None:
+            field_name = path.split(".")[0]
+            features = risk_module.field_features(score, False, result.arithmetic_ok, field_name)
+            p_wrong = risk_model.risk(features)
+            if p_wrong > risk_model.budget:
+                reason = (f"estimated {p_wrong:.1%} chance this field is wrong "
+                          f"(budget {risk_model.budget:.0%})")
         elif policy is not None:
             calibrated = iso.predict(score) if iso else score
             if not policy.accepts(calibrated):
@@ -100,6 +115,7 @@ def process(
 ) -> dict[str, Any]:
     paths = [Path(p) for p in image_paths]
     policy, iso = load_policy(policy_path)
+    risk_model = risk_module.load()
     own_server = server is None
     server = server or ModelServer().start()
     results: list[ReceiptResult] = []
@@ -120,7 +136,7 @@ def process(
 
     review: list[ReviewItem] = []
     for r in results:
-        review.extend(review_decision(r, policy, iso))
+        review.extend(review_decision(r, policy, iso, risk_model))
 
     ledger: Ledger | None = None
     if statement_path:

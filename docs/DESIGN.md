@@ -35,6 +35,12 @@ Two things follow, and both are in the results:
   it into a promise: among the fields we auto-accept, the upper confidence bound on the error rate stays at or
   below the chosen budget. We report the coverage that buys (see `RESULTS.md`).
 
+The evaluation then showed the score alone is not enough: on 380 scored fields it could not certify a 1% or
+2% budget at any useful coverage. So the decision uses a small logistic risk model over four features we
+already have — the calibrated score, the validator's verdict, whether the receipt's arithmetic closed, and the
+field type. At a 5% budget that model auto-accepts 82% of fields at a 3% observed error on the held-out half,
+where the score alone accepted 30% at 0%. The mechanism is still risk control; the signal is richer.
+
 This is conformal risk control in its simplest form. It is a statement about the *accepted set*, which is
 exactly what a user needs: "you will review 22% of fields and the ones you do not review are wrong less than
 1% of the time", not "the model is 96% accurate".
