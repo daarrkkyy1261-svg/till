@@ -154,10 +154,17 @@ def main() -> None:
         return
 
     started = time.time()
-    with ModelServer() as server, open(out, "a") as fh:
+    server = ModelServer().start()
+    with open(out, "a") as fh:
         for task in todo:
             t0 = time.time()
-            ex = extract(server, task["image"])
+            try:
+                ex = extract(server, task["image"])
+            except Exception as exc:  # the server can die on a very long receipt; restart and retry once
+                print(f"{task['id']} retry after {type(exc).__name__}: {exc}")
+                server.stop()
+                server = ModelServer().start()
+                ex = extract(server, task["image"])
             val = validate(ex.fields, ex.confidence, ex.raw_text)
             truth = task["truth"]
             fields = {}
@@ -187,6 +194,7 @@ def main() -> None:
             fh.flush()
             print(f"{task['id']} {record['seconds']}s fields={ {k: v['correct'] for k, v in fields.items()} } "
                   f"items={items['items_matched']}/{items['truth_items']} arith={val.arithmetic_ok}")
+        server.stop()
     print(f"done {len(todo)} in {round(time.time()-started,1)}s -> {out}")
 
 

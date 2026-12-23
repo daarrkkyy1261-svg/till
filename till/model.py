@@ -67,7 +67,8 @@ class ModelServer:
         model_dir: str | Path | None = None,
         bin_dir: str | Path | None = None,
         threads: int | None = None,
-        ctx: int = 8192,
+        ctx: int = 4096,
+        parallel: int = 1,
         image_min_tokens: int = 1024,
         image_max_tokens: int = 2048,
         external_url: str | None = None,
@@ -77,6 +78,7 @@ class ModelServer:
         self.bin_dir = Path(bin_dir or os.environ.get("TILL_LLAMA_BIN", self.model_dir.parent / "llama"))
         self.threads = threads or int(os.environ.get("TILL_THREADS", max(1, (os.cpu_count() or 1))))
         self.ctx = ctx
+        self.parallel = parallel
         self.image_min_tokens = image_min_tokens
         self.image_max_tokens = image_max_tokens
         self.log_path = Path(log_path or "/tmp/till-server.log")
@@ -100,6 +102,7 @@ class ModelServer:
         cmd = [
             str(exe), "-m", str(lm), "--mmproj", str(mmproj),
             "-t", str(self.threads), "-c", str(self.ctx), "--jinja",
+            "--parallel", str(self.parallel),
             "--host", "127.0.0.1", "--port", str(port),
             "--image-min-tokens", str(self.image_min_tokens),
             "--image-max-tokens", str(self.image_max_tokens),

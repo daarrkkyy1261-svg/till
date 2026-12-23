@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/till/eval/run_eval.py", line 202, in <module>
+    main()
+  File "/workspace/till/eval/run_eval.py", line 157, in main
+    server = ModelServer().start()
+  File "/workspace/till/till/model.py", line 104, in start
+    "--parallel", str(self.parallel),
+AttributeError: 'ModelServer' object has no attribute 'parallel'

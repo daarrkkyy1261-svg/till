@@ -1,0 +1,39 @@
+syn-001 28.41s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+syn-002 26.24s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=4/4 arith=True
+syn-003 24.48s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=3/3 arith=True
+syn-004 26.48s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+syn-005 25.37s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=3/3 arith=True
+syn-006 24.61s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=3/3 arith=True
+syn-007 22.34s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=1/1 arith=True
+syn-008 21.73s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=1/1 arith=True
+syn-009 24.46s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=3/3 arith=True
+syn-010 25.1s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=3/3 arith=True
+syn-011 108.83s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+Traceback (most recent call last):
+  File "/workspace/till/eval/run_eval.py", line 194, in <module>
+    main()
+  File "/workspace/till/eval/run_eval.py", line 160, in main
+    ex = extract(server, task["image"])
+  File "/workspace/till/till/extract.py", line 230, in extract
+    reply = server.chat(prompt=prompt, images=[image], max_tokens=max_tokens, temperature=temperature)
+  File "/workspace/till/till/model.py", line 178, in chat
+    with urllib.request.urlopen(req, timeout=900) as r:
+  File "/usr/lib/python3.10/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+  File "/usr/lib/python3.10/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+  File "/usr/lib/python3.10/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/usr/lib/python3.10/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.10/urllib/request.py", line 1377, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+  File "/usr/lib/python3.10/urllib/request.py", line 1352, in do_open
+    r = h.getresponse()
+  File "/usr/lib/python3.10/http/client.py", line 1404, in getresponse
+    response.begin()
+  File "/usr/lib/python3.10/http/client.py", line 323, in begin
+    version, status, reason = self._read_status()
+  File "/usr/lib/python3.10/http/client.py", line 292, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
