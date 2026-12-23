@@ -163,7 +163,7 @@ def normalize_date(value: Any, today: dt.date | None = None,
                 else:
                     d, m = b, a
                 return _sanity(dt.date(y, m, d), today)[0], [
-                    f"ambiguous date {text!r} read as {'DD/MM' if day_first else 'MM/DD'} from locale evidence"]
+                    f"date order read as {'DD/MM' if day_first else 'MM/DD'} from the receipt's own locale; confirm it"]
         try:
             date = dt.date(y, m, d)
         except ValueError:

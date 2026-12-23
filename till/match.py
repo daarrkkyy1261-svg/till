@@ -41,6 +41,14 @@ def vendor_similarity(vendor: str, description: str) -> float:
     return len(a & b) / len(a)
 
 
+# Statement lines that are not purchases. A salary credit or an ATM withdrawal is not a missing
+# receipt, and reporting it as one is how a ledger loses its reader's trust.
+NON_EXPENSE = re.compile(
+    r"\b(salary|interest credit|interest paid|atm|cash withdrawal|transfer|neft|imps|rtgs|"
+    r"recharge|refund|reversal|credit card payment|dividend|"
+    r"opening balance|closing balance)\b", re.I)
+
+
 @dataclass
 class StatementLine:
     id: str
@@ -48,6 +56,13 @@ class StatementLine:
     description: str
     amount: float
     currency: str | None = None
+
+    @property
+    def is_expense(self) -> bool:
+        """A purchase-looking line: money out, not a transfer, credit or cash machine."""
+        if self.amount <= 0:
+            return False
+        return not NON_EXPENSE.search(self.description or "")
 
 
 @dataclass
@@ -75,6 +90,7 @@ class Ledger:
     unmatched_receipts: list[tuple[str, str]] = field(default_factory=list)
     unmatched_lines: list[tuple[str, str]] = field(default_factory=list)
     duplicates: list[tuple[str, str]] = field(default_factory=list)
+    not_expenses: list[str] = field(default_factory=list)
     matched_total: float = 0.0
     receipt_total: float = 0.0
     balanced: bool = False
@@ -85,6 +101,7 @@ class Ledger:
             "unmatched_receipts": len(self.unmatched_receipts),
             "unmatched_lines": len(self.unmatched_lines),
             "duplicates": len(self.duplicates),
+            "not_expenses": len(self.not_expenses),
             "matched_total": round(self.matched_total, 2),
             "receipt_total": round(self.receipt_total, 2),
             "balanced": self.balanced,
@@ -182,8 +199,12 @@ def reconcile(
             ledger.unmatched_receipts.append((r.id, reason))
 
     for l in lines:
-        if l.id not in used_lines:
+        if l.id in used_lines:
+            continue
+        if l.is_expense:
             ledger.unmatched_lines.append((l.id, "no receipt for this line"))
+        else:
+            ledger.not_expenses.append(l.id)
 
     ledger.matched_total = round(sum(line_by_id[m.line_id].amount for m in ledger.matches), 2)
     ledger.receipt_total = round(sum(by_id[m.receipt_id].total or 0 for m in ledger.matches), 2)

@@ -116,7 +116,11 @@ def run_folder(folder: str, statement: str | None, window_days: int = 4) -> None
                 STATE["ledger"] = {
                     "summary": ledger.summary(),
                     "matches": [{"receipt_id": m.receipt_id, "line_id": m.line_id, "score": m.score,
-                                 "reasons": m.reasons} for m in ledger.matches],
+                                 "reasons": m.reasons,
+                                 "amount": next((l.amount for l in lines if l.id == m.line_id), None),
+                                 "description": next((l.description for l in lines if l.id == m.line_id), "")}
+                                for m in ledger.matches],
+                    "not_expenses": ledger.not_expenses,
                     "unmatched_receipts": ledger.unmatched_receipts,
                     "unmatched_lines": ledger.unmatched_lines,
                     "duplicates": ledger.duplicates,
@@ -257,11 +261,13 @@ function renderLedger(s){
       <div><small>No receipt</small><p class="big">${sum.unmatched_lines}</p></div>
       <div><small>No statement line</small><p class="big">${sum.unmatched_receipts}</p></div>
       <div><small>Duplicates</small><p class="big">${sum.duplicates}</p></div>
+      <div><small>Not a purchase</small><p class="big">${sum.not_expenses ?? 0}</p></div>
     </div>
     <table>
-      <tr><th>Receipt</th><th>Statement line</th><th>Amount</th><th>Why</th></tr>
-      ${l.matches.map(m => `<tr><td>${m.receipt_id}</td><td class="num">${m.line_id}</td>
-        <td class="num">${(m.reasons.amount*100).toFixed(0)}%</td>
+      <tr><th>Receipt</th><th>Statement line</th><th style="text-align:right">Amount</th><th>Why it matched</th></tr>
+      ${l.matches.map(m => `<tr><td>${m.receipt_id}</td>
+        <td class="meta">${m.line_id} · ${(m.description||'').slice(0,22)}</td>
+        <td class="num" style="text-align:right">${m.amount == null ? '' : m.amount.toFixed(2)}</td>
         <td class="meta">amount ${m.reasons.amount.toFixed(2)} · date ${m.reasons.date.toFixed(2)} · vendor ${m.reasons.vendor.toFixed(2)}</td></tr>`).join('')}
     </table>
     ${l.unmatched_lines.length ? `<p class="meta" style="margin-top:12px">Statement lines with no receipt:
