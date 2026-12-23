@@ -110,3 +110,26 @@ if __name__ == "__main__":
                 print(f"FAIL {name}: {exc}")
     print(f"{failures} failures")
     raise SystemExit(1 if failures else 0)
+
+def test_currency_from_country():
+    """A valid ISO code the paper does not support is a conflict, not a fact."""
+    raw = '{"vendor": "OJC MARKETING SDN BHD", "date": "02/01/2019", "currency": "IDR", "total": 170.00}'
+    v = validate({"vendor": "OJC MARKETING SDN BHD", "date": "02/01/2019", "currency": "IDR", "total": 170.0},
+                 {}, raw)
+    kinds = [i.kind for i in v.issues]
+    assert "currency_conflict" in kinds, kinds
+    assert v.fields["currency"] == "IDR", "the model's value is kept, the issue carries the doubt"
+
+    raw_in = '{"vendor": "SRI LAKSHMI PROVISIONS", "date": "2026-10-16", "currency": "Rs", "total": 759.68}'
+    v_in = validate({"vendor": "SRI LAKSHMI PROVISIONS", "date": "2026-10-16", "currency": "Rs", "total": 759.68},
+                    {}, raw_in)
+    assert not [i for i in v_in.issues if i.kind == "currency_conflict"]
+    assert v_in.fields["currency"] == "INR"
+
+
+def test_symbols_do_not_match_inside_words():
+    """'RM' inside 'PERFUME' must not invent a Malaysian currency."""
+    raw = '{"vendor": "BLOSSOM PERFUME HOUSE", "currency": "INR", "total": 640.00}'
+    v = validate({"vendor": "BLOSSOM PERFUME HOUSE", "currency": "INR", "total": 640.0}, {}, raw)
+    assert not [i for i in v.issues if i.kind == "currency_conflict"], [i.detail for i in v.issues]
+    assert v.fields["currency"] == "INR"

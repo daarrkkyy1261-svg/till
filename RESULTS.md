@@ -225,6 +225,23 @@ Risk-coverage on the held-out half (accept the fields the model is most sure abo
 | 100% | 190 | 8.4% |
 
 
+## Currency asserted but not on the paper
+
+The model states a currency for every receipt, including receipts that print none. A valid but wrong ISO code passes every other check, so `validate` now compares the model's code with what the paper itself points at (vendor suffix, country words, printed symbol). On the 40 real scanned receipts this fires 9 times, all of them the same model bias: a Malaysian `SDN BHD` receipt read as `IDR`.
+
+| receipt | what the check says |
+|---|---|
+| X00016469671 | the paper points at MYR (SDN BHD) but the model said IDR |
+| X51005230616 | the paper points at MYR (SDN BHD) but the model said IDR |
+| X51005230659 | the paper points at MYR (SDN BHD) but the model said IDR |
+| X51005361923 | the paper points at MYR (SDN BHD) but the model said IDR |
+| X51005433518 | the paper points at MYR (SDN BHD) but the model said IDR |
+| X51005433543 | the paper points at MYR (SDN BHD) but the model said IDR |
+| X51005442334 | the paper points at MYR (SDN BHD) but the model said IDR |
+| X51005442375 | the paper points at MYR (SDN BHD) but the model said IDR |
+| X51005442382 | the paper points at MYR (SDN BHD) but the model said IDR |
+
+
 ## Reading these numbers
 
 Three things are true at once, and the entry is honest about all of them.
@@ -233,4 +250,4 @@ Three things are true at once, and the entry is honest about all of them.
 2. **Confidence ranks errors but does not separate them cleanly enough for a tight budget.** On ordinary receipts it is nearly useless as a filter because there is almost nothing to filter; on the hard tier it does rank (the top score bin is right about 95% of the time, the middle bins far less), but with 15 receipts a 90% confidence bound cannot certify a 1% or 5% error budget, so the fitted policy accepts nothing. That is the mathematically correct answer to a small sample, and it is reported rather than papered over.
 3. **The deterministic layer is what earns the trust.** Arithmetic and closed-world checks caught every error the confidence filter would have let through. That is the part of the design worth keeping, and the part a reviewer can audit without trusting a probability.
 
-Known weakness worth naming: dates on real receipts were the worst field (50% on SROIE before the locale fix, 85% after) because the model returns the printed day/month order and Till refuses to guess it without locale evidence. The next fix is to take the locale from the receipt text itself (country words, vendor suffixes) and from the statement's currency, then re-validate offline from the stored raw text, with no re-inference needed.
+Known weakness worth naming: dates on real receipts were the worst field (50% on SROIE before the locale fix, 85% after) because the model returns the printed day/month order and Till refuses to guess it without locale evidence. That fix is in: the day/month order now comes from the paper's own country words, vendor suffixes and printed symbol, re-validated offline from the stored raw text with no re-inference. The remaining weak field on real paper is currency, where the model asserts a valid but wrong ISO code on receipts that print no symbol at all.

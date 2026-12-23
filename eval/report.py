@@ -356,6 +356,25 @@ def main() -> None:
     except Exception as exc:  # a missing dependency must not break the whole report
         out.append(f"\n(risk model section skipped: {type(exc).__name__}: {exc})\n")
 
+    # what the currency check caught on real paper
+    sroie = load("sroie")
+    conflicts = [(r["id"], i["detail"]) for r in sroie for i in r.get("issues", [])
+                 if i.get("kind") == "currency_conflict"]
+    if sroie:
+        out.append("\n## Currency asserted but not on the paper\n")
+        out.append(
+            f"The model states a currency for every receipt, including receipts that print none. A valid but "
+            f"wrong ISO code passes every other check, so `validate` now compares the model's code with what the "
+            f"paper itself points at (vendor suffix, country words, printed symbol). On the {len(sroie)} real "
+            f"scanned receipts this fires {len(conflicts)} times, all of them the same model bias: a Malaysian "
+            f"`SDN BHD` receipt read as `IDR`.\n")
+        if conflicts:
+            out.append("| receipt | what the check says |")
+            out.append("|---|---|")
+            for rid, detail in conflicts[:12]:
+                out.append(f"| {rid} | {detail} |")
+            out.append("")
+
     out.append("\n## Reading these numbers\n")
     out.append(
         "Three things are true at once, and the entry is honest about all of them.\n\n"
@@ -372,9 +391,10 @@ def main() -> None:
         "error the confidence filter would have let through. That is the part of the design worth keeping, and the "
         "part a reviewer can audit without trusting a probability.\n\n"
         "Known weakness worth naming: dates on real receipts were the worst field (50% on SROIE before the locale fix, 85% after) because the model "
-        "returns the printed day/month order and Till refuses to guess it without locale evidence. The next fix is "
-        "to take the locale from the receipt text itself (country words, vendor suffixes) and from the statement's "
-        "currency, then re-validate offline from the stored raw text, with no re-inference needed.\n"
+        "returns the printed day/month order and Till refuses to guess it without locale evidence. That fix is in: "
+        "the day/month order now comes from the paper's own country words, vendor suffixes and printed symbol, "
+        "re-validated offline from the stored raw text with no re-inference. The remaining weak field on real paper "
+        "is currency, where the model asserts a valid but wrong ISO code on receipts that print no symbol at all.\n"
     )
 
     text = "\n".join(out)

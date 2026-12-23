@@ -94,18 +94,23 @@ SROIE does not annotate currency.
   model answered `IDR`. That is a real ISO code, so the ISO check passes it. Nothing in the image supports it;
   it is a confident guess about a field the paper does not contain.
 
-**Correction marked**: the date is resolved and flagged; the currency is wrong and, on this receipt, nothing in
-Till catches it. In the app the statement supplies the currency, but because `IDR` is a valid code the hint does
-not override it, and matching uses the amount only. **This is the gap to close** (see below).
+**Correction marked**: the date is resolved and flagged. The currency is flagged too: the model asserted a code
+the paper does not support, so the field goes to the review queue with the conflict named ("the paper points at
+MYR (SDN BHD) but the model said IDR"). Till does not overwrite the model's value on its own — the reviewer or
+the statement settles it, and the queue shows both.
+
+This case is why the currency check exists. It was found while writing these examples, on 9 of the 40 real
+scanned receipts in the SROIE sample, all of them the same model bias: a Malaysian `SDN BHD` bill read as `IDR`.
+Before the check, every one of those was silently accepted.
 
 ---
 
 ## What could still go wrong
 
-1. **A wrong but valid ISO currency passes silently** (example 3). The fix is a receipt-versus-statement
-   currency comparison that queues the field instead of trusting either side, and a constrained decode over the
-   ISO list so the model has to choose from the set rather than spell a code from memory. This is the single
-   change most likely to remove a silent error class.
+1. **A wrong but valid ISO currency** (example 3) is now caught when the paper itself carries evidence of a
+   country or a symbol, and queued rather than accepted. It is still not caught when the paper shows neither a
+   symbol nor a country word, and nothing yet compares the receipt's currency with the statement's. A constrained
+   decode over the ISO list would remove the class at the source.
 2. **A confident year or digit error on a blurry photo** (example 2) is caught only by the confidence layer.
    If the model is both wrong and confident, and arithmetic has nothing to check, the field is accepted. The
    measured error rate among auto-accepted fields is in `RESULTS.md`; it is small, not zero.

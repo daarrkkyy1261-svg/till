@@ -51,6 +51,52 @@ COUNTRY_DAY_FIRST = {
 }
 
 
+def _symbol_in(sym: str, text: str) -> bool:
+    """True when a currency token appears in the text as a token, not inside a word.
+
+    Substring matching is wrong here: "RM" occurs inside "PERFUME" and "RS" inside "PERSONS",
+    which would invent a Malaysian or Indian currency on a receipt that never printed one.
+    """
+    if not sym or not text:
+        return False
+    if sym.isalpha():
+        return re.search(rf"(?<![A-Za-z]){re.escape(sym)}(?![A-Za-z])", text) is not None
+    return sym in text
+
+
+# Where the paper says it is from decides which currency is plausible. The model asserts a
+# currency even when the paper prints none, and a wrong ISO code passes every other check.
+COUNTRY_CURRENCY = {
+    "MALAYSIA": "MYR", "SDN BHD": "MYR", "JOHOR": "MYR", "SELANGOR": "MYR", "KUALA LUMPUR": "MYR",
+    "PENANG": "MYR", "SINGAPORE": "SGD", "INDIA": "INR", "GSTIN": "INR", "KARNATAKA": "INR",
+    "BENGALURU": "INR", "MAHARASHTRA": "INR", "INDONESIA": "IDR", "JAKARTA": "IDR",
+    "THAILAND": "THB", "BANGKOK": "THB", "UNITED KINGDOM": "GBP", "LONDON": "GBP",
+    "AUSTRALIA": "AUD", "GERMANY": "EUR", "FRANCE": "EUR", "SPAIN": "EUR", "ITALY": "EUR",
+    "NETHERLANDS": "EUR", "PORTUGAL": "EUR", "UNITED STATES": "USD", "CALIFORNIA": "USD",
+    "NEW YORK": "USD", "FLORIDA": "USD", "TEXAS": "USD",
+}
+
+
+def currency_from_paper(raw_text: str, asserted: str | None = None) -> tuple[str | None, str]:
+    """Which currency the paper itself points at, ignoring the model's own answer.
+
+    The asserted code is stripped out first: raw_text is the model's JSON reply, so searching it
+    for the code it just wrote would always find one and prove nothing.
+    """
+    text = raw_text or ""
+    if asserted:
+        text = re.sub(r'"currency"\s*:\s*"[^"]*"', "", text, flags=re.I)
+        text = re.sub(rf"\b{re.escape(asserted)}\b", "", text, flags=re.I)
+    upper = text.upper()
+    for word, iso in COUNTRY_CURRENCY.items():
+        if word in upper:
+            return iso, word
+    for sym, iso in SYMBOL_HINTS.items():
+        if _symbol_in(sym, text) and iso != asserted:
+            return iso, sym
+    return None, ""
+
+
 def locale_day_first(raw_text: str) -> bool | None:
     """Read the day/month order off the paper's own words, not off a guess."""
     text = (raw_text or "").upper()
@@ -108,7 +154,7 @@ def normalize_currency(value: Any, raw_text: str = "") -> tuple[str | None, str]
             iso = SYMBOL_HINTS[code]
             return iso, f"mapped {value!r} -> {iso}"
     for sym, iso in SYMBOL_HINTS.items():
-        if sym and sym in (raw_text or ""):
+        if _symbol_in(sym, raw_text or ""):
             return iso, f"inferred {iso} from {sym!r} on the receipt"
     return None, "currency not stated or not a valid ISO 4217 code"
 
@@ -210,6 +256,12 @@ def validate(fields: dict[str, Any], confidence: dict[str, float], raw_text: str
         iso, note = currency_hint.upper(), f"taken from the statement ({currency_hint.upper()})"
     if iso is None:
         issues.append(Issue("currency", "invalid_currency", note))
+    else:
+        paper_iso, evidence = currency_from_paper(raw_text, iso)
+        if paper_iso and paper_iso != iso:
+            detail = (f"the paper points at {paper_iso} ({evidence}) but the model said {iso}"
+                      + (f"; the statement says {currency_hint.upper()}" if currency_hint else ""))
+            issues.append(Issue("currency", "currency_conflict", detail))
     out["currency"] = iso
 
     # day/month order: the paper first, then the money, then the statement's currency
