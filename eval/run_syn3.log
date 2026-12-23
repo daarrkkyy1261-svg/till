@@ -1,2 +1,28 @@
 syn-012 27.98s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
 syn-013 26.91s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+syn-014 27.76s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+syn-015 27.57s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+syn-016 27.5s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+syn-017 22.09s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=1/1 arith=True
+syn-018 24.91s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=4/4 arith=True
+syn-019 23.94s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=2/2 arith=True
+syn-020 23.11s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=2/2 arith=True
+syn-021 29.51s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=7/7 arith=True
+syn-022 27.74s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+syn-023 28.9s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=6/6 arith=True
+syn-024 26.42s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+syn-025 104.81s fields={'vendor': True, 'date': False, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+syn-026 retry after RemoteDisconnected: Remote end closed connection without response
+syn-026 57.84s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=4/4 arith=True
+syn-027 24.83s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=3/3 arith=True
+syn-028 23.97s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=3/3 arith=True
+syn-029 24.48s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=3/3 arith=True
+syn-030 22.85s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=2/2 arith=True
+syn-031 30.5s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=7/7 arith=True
+syn-032 22.27s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': False} items=1/1 arith=True
+syn-033 22.2s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=1/1 arith=True
+syn-034 27.2s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+syn-035 27.63s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+syn-036 27.51s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+syn-dup-syn-001 27.94s fields={'vendor': True, 'date': True, 'currency': True, 'total': True, 'tax': True} items=5/5 arith=True
+done 26 in 791.6s -> /workspace/till/eval/runs/synthetic.jsonl
