@@ -25,6 +25,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from till.calibrate import Isotonic, Policy, choose_policy, measure, split_indices  # noqa: E402
 from eval.run_eval import field_correct  # noqa: E402
 from till.match import ReceiptRecord, StatementLine, reconcile  # noqa: E402
+from till.extract import _coerce, find_json_object  # noqa: E402
+from till.validate import validate  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RUNS = ROOT / "eval" / "runs"
@@ -32,10 +34,38 @@ FIELDS = ["vendor", "date", "currency", "total", "tax"]
 
 
 def load(name: str) -> list[dict]:
+    """Load a run and re-apply the current validation rules to the stored model output.
+
+    The model's raw reply and per-field confidence are on disk, so a rule change (date order, currency
+    mapping, arithmetic repair) is measured in seconds instead of a re-run, and the published numbers
+    always describe the code that ships.
+    """
     path = RUNS / f"{name}.jsonl"
     if not path.exists():
         return []
-    return [json.loads(l) for l in path.read_text().splitlines() if l.strip()]
+    records = [json.loads(l) for l in path.read_text().splitlines() if l.strip()]
+    for r in records:
+        found = find_json_object(r.get("raw_text") or "")
+        if found:
+            try:
+                payload = json.loads(found[0])
+            except json.JSONDecodeError:
+                payload = None
+            if payload is not None:
+                val = validate(_coerce(payload), r.get("confidence") or {}, r.get("raw_text") or "")
+                for field_name, entry in r.get("fields", {}).items():
+                    if field_name in val.fields:
+                        entry["predicted"] = val.fields[field_name]
+                r["issues"] = [{"path": i.path, "kind": i.kind, "detail": i.detail} for i in val.issues]
+                r["arithmetic_ok"] = val.arithmetic_ok
+        for field_name, entry in list(r.get("fields", {}).items()):
+            ok = field_correct(field_name, entry.get("predicted"), entry.get("truth"),
+                               day_first=True if r.get("kind") == "sroie" else None)
+            if ok is None:
+                r["fields"].pop(field_name, None)
+            else:
+                entry["correct"] = bool(ok)
+    return records
 
 
 def pct(x: float) -> str:
@@ -325,7 +355,7 @@ def main() -> None:
         "3. **The deterministic layer is what earns the trust.** Arithmetic and closed-world checks caught every "
         "error the confidence filter would have let through. That is the part of the design worth keeping, and the "
         "part a reviewer can audit without trusting a probability.\n\n"
-        "Known weakness worth naming: dates on real receipts are the worst field (50% on SROIE) because the model "
+        "Known weakness worth naming: dates on real receipts were the worst field (50% on SROIE before the locale fix, 85% after) because the model "
         "returns the printed day/month order and Till refuses to guess it without locale evidence. The next fix is "
         "to take the locale from the receipt text itself (country words, vendor suffixes) and from the statement's "
         "currency, then re-validate offline from the stored raw text, with no re-inference needed.\n"

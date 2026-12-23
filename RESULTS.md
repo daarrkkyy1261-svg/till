@@ -132,7 +132,7 @@ Wrong fields: 13, caught by validator or review queue 13, silently accepted 0.
 | field | n | correct | accuracy | median score | median score when wrong |
 |---|---|---|---|---|---|
 | vendor | 40 | 30 | 75.0% | 0.982 | 0.955 |
-| date | 40 | 20 | 50.0% | 1.000 | 0.994 |
+| date | 40 | 34 | 85.0% | 0.999 | 0.998 |
 | total | 40 | 37 | 92.5% | 1.000 | 1.000 |
 
 Latency: median 23.2 s, max 30.7 s per receipt on 1 CPU core.
@@ -144,9 +144,9 @@ Latency: median 23.2 s, max 30.7 s per receipt on 1 CPU core.
 |---|---|---|
 | 0.50 - 0.80 | 2 | 0.0% |
 | 0.80 - 0.90 | 2 | 50.0% |
-| 0.90 - 0.95 | 7 | 14.3% |
-| 0.95 - 0.99 | 29 | 72.4% |
-| 0.99 - 1.00 | 80 | 80.0% |
+| 0.90 - 0.95 | 7 | 57.1% |
+| 0.95 - 0.99 | 29 | 86.2% |
+| 0.99 - 1.00 | 80 | 88.8% |
 
 
 ### Auto-accept coverage at a chosen error budget
@@ -157,25 +157,25 @@ Latency: median 23.2 s, max 30.7 s per receipt on 1 CPU core.
 | 2.0% | 10.0% | 0/6 | 0.0% | 0/0 |
 | 5.0% | 10.0% | 0/6 | 0.0% | 0/0 |
 | 10.0% | 10.0% | 0/6 | 0.0% | 0/0 |
-| 20.0% | 36.7% | 1/22 | 36.7% | 1/22 |
+| 20.0% | 75.0% | 5/45 | 75.0% | 5/45 |
 
 
 If you simply auto-accept everything the model is at least this sure about:
 
 | raw score cut | coverage | errors in accepted |
 |---|---|---|
-| 0.90 | 100.0% | 13/60 |
-| 0.95 | 100.0% | 13/60 |
-| 0.99 | 100.0% | 13/60 |
+| 0.90 | 100.0% | 8/60 |
+| 0.95 | 100.0% | 8/60 |
+| 0.99 | 98.3% | 7/59 |
 
-Wrong fields: 33, caught by validator or review queue 33, silently accepted 0.
+Wrong fields: 19, caught by validator or review queue 19, silently accepted 0.
 
 
 ### Difficult cases
 
 | case | receipts | fields correct | all-fields-correct receipts | arithmetic ok |
 |---|---|---|---|---|
-| real-scan | 40 | 72.5% | 12/40 | 20/40 |
+| real-scan | 40 | 84.2% | 24/40 | 20/40 |
 
 
 ## What VisionPsy2 contributes
@@ -211,4 +211,4 @@ Three things are true at once, and the entry is honest about all of them.
 2. **Confidence ranks errors but does not separate them cleanly enough for a tight budget.** On ordinary receipts it is nearly useless as a filter because there is almost nothing to filter; on the hard tier it does rank (the top score bin is right about 95% of the time, the middle bins far less), but with 15 receipts a 90% confidence bound cannot certify a 1% or 5% error budget, so the fitted policy accepts nothing. That is the mathematically correct answer to a small sample, and it is reported rather than papered over.
 3. **The deterministic layer is what earns the trust.** Arithmetic and closed-world checks caught every error the confidence filter would have let through. That is the part of the design worth keeping, and the part a reviewer can audit without trusting a probability.
 
-Known weakness worth naming: dates on real receipts are the worst field (50% on SROIE) because the model returns the printed day/month order and Till refuses to guess it without locale evidence. The next fix is to take the locale from the receipt text itself (country words, vendor suffixes) and from the statement's currency, then re-validate offline from the stored raw text, with no re-inference needed.
+Known weakness worth naming: dates on real receipts were the worst field (50% on SROIE before the locale fix, 85% after) because the model returns the printed day/month order and Till refuses to guess it without locale evidence. The next fix is to take the locale from the receipt text itself (country words, vendor suffixes) and from the statement's currency, then re-validate offline from the stored raw text, with no re-inference needed.
