@@ -10,6 +10,8 @@ Built for the VisionPsy Hackathon (Tether QVAC x DoraHacks), track 01 · Everyda
 
 ![Till reading a folder of receipts and reconciling them against a statement](docs/screenshot.png)
 
+Two-minute demo (narrated, real UI, no mockups): https://daarrkkyy1261-svg.github.io/till/docs/till-demo.mp4
+
 ```
 $ python3 -m till.cli run --receipts data/demo/receipts --statement data/demo/statement.csv --out ledger.json
 7 receipts in 184.2s; 6 fields need review; ledger {'matched': 5, 'unmatched_receipts': 1,
